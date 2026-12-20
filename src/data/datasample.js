@@ -92,3 +92,24 @@ export const SAMPLE_USERS = [
   { id: "u-editor", email: "editor@example.com", displayName: "Biên tập viên mẫu", role: "editor" },
   { id: "u-admin", email: "admin@example.com", displayName: "Quản trị viên mẫu", role: "admin" },
 ];
+
+// ===== Số liệu hoạt động học MÔ PHỎNG cho dashboard admin =====
+// Chưa có CSDL nên chưa có lượt ôn thật (tiến độ học hiện nằm trong localStorage của từng trình duyệt).
+// Mọi con số dưới đây chỉ để dựng giao diện; giao diện luôn gắn nhãn "Mô phỏng".
+// Thay bằng số thật từ review_logs / srs_cards khi nối DB (supabase/migrations/0003_admin_stats.sql).
+export const SIMULATED_ACTIVITY = {
+  /** 90 ngày, giá trị cuối là hôm nay. Tăng dần có dao động, tính xác định (không dùng ngẫu nhiên). */
+  dailyReviews: Array.from({ length: 90 }, (_, i) => Math.round(300 + i * 8.3 + 60 * Math.sin(i * 0.9))),
+  activeUsers7d: 128,
+  activeUsersPrev7d: 114,
+  /** Tỷ lệ chọn "Quên" trong ngày. */
+  forgetRateToday: 0.18,
+  /** id khớp VOCAB. */
+  topForgotten: [
+    { vocabId: "n5-020", forgetRate: 0.38, reviews: 214 },
+    { vocabId: "n5-016", forgetRate: 0.31, reviews: 198 },
+    { vocabId: "n5-018", forgetRate: 0.27, reviews: 240 },
+    { vocabId: "n5-012", forgetRate: 0.24, reviews: 176 },
+    { vocabId: "n5-003", forgetRate: 0.22, reviews: 229 },
+  ],
+};

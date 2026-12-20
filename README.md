@@ -19,6 +19,11 @@ npm test                     # test logic ôn tập và dữ liệu mẫu
 - Khi nối DB: áp dụng `supabase/migrations/0002_roles_permissions.sql` và BẬT Custom Access Token Hook. Khóa `service_role` chỉ dùng ở server.
 - Header bảo mật (CSP, HSTS, X-Frame-Options...) ở `next.config.mjs`.
 
+## Dashboard thống kê (chỉ admin)
+- Đường dẫn `/admin/dashboard` (Tổng quan, Người dùng, Nội dung, Hoạt động học). Mỗi trang tự gọi `requirePermission("users.manage")`.
+- Số liệu lấy qua `src/lib/stats.ts`. Hiện: người dùng và nội dung là số thật từ dữ liệu mẫu; hoạt động học là MÔ PHỎNG (`SIMULATED_ACTIVITY` trong `datasample.js`), giao diện luôn gắn nhãn.
+- Biểu đồ dùng `chart.js` + `react-chartjs-2`, có bảng số thay thế. Khi nối DB: áp dụng `0003_admin_stats.sql` và đổi thân `getDashboardStats`.
+
 ## Dữ liệu hiện tại
 Tạm thời mọi trang lấy nội dung từ `src/data/datasample.js` qua `src/lib/content.ts`. Chưa nối CSDL; khi nối chỉ sửa `content.ts`.
 

@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { requirePermission } from "@/lib/auth";
 import { ROLE_LABEL, permissionsOf } from "@/lib/permissions";
 import { listUsers } from "@/lib/users";
@@ -9,6 +10,7 @@ export default async function AdminPage() {
     <>
       <h1>Quản trị người dùng</h1>
       <p className="lead">Chỉ xem. Đổi vai trò sẽ làm khi nối CSDL, và chỉ qua server (service role), không qua trình duyệt.</p>
+      <p><Link href="/admin/dashboard" className="btn primary">Xem thống kê</Link></p>
       <div className="table-wrap">
         <table>
           <thead><tr><th>Tên</th><th>Email</th><th>Vai trò</th><th>Quyền</th></tr></thead>
