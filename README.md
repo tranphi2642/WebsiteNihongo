@@ -12,6 +12,13 @@ npm run dev
 npm test                     # test logic ôn tập và dữ liệu mẫu
 ```
 
+## Phân quyền và bảo mật
+- Vai trò: learner, premium, editor (soạn + duyệt), admin (thêm xuất bản và quản lý người dùng). Ma trận quyền ở `src/data/datasample.js`, logic ở `src/lib/permissions.ts`.
+- Hiện dùng người dùng mẫu và đăng nhập thử (cookie phiên ký HMAC, httpOnly). Production mặc định tắt đăng nhập thử (`ALLOW_SAMPLE_LOGIN`). Đăng nhập Google sẽ nối qua Supabase Auth.
+- Kiểm tra quyền ở từng trang qua `src/lib/auth.ts`; `middleware.ts` chỉ chuyển hướng sớm, không phải lớp bảo vệ chính.
+- Khi nối DB: áp dụng `supabase/migrations/0002_roles_permissions.sql` và BẬT Custom Access Token Hook. Khóa `service_role` chỉ dùng ở server.
+- Header bảo mật (CSP, HSTS, X-Frame-Options...) ở `next.config.mjs`.
+
 ## Dữ liệu hiện tại
 Tạm thời mọi trang lấy nội dung từ `src/data/datasample.js` qua `src/lib/content.ts`. Chưa nối CSDL; khi nối chỉ sửa `content.ts`.
 

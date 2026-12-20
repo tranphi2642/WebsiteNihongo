@@ -89,3 +89,14 @@ th { font-size: 0.85rem; color: var(--muted); font-weight: 600; }
 tr:last-child td { border-bottom: 0; }
 td.jp { font-size: 1.3rem; white-space: nowrap; }
 small { color: var(--muted); }
+
+/* Phân quyền */
+.usermenu { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.usermenu form { margin: 0; }
+.badge {
+  display: inline-block; font-size: 0.75rem; padding: 2px 8px; border-radius: 999px;
+  border: 1px solid var(--line); color: var(--muted);
+}
+.user-card { display: flex; flex-direction: column; gap: 6px; align-items: flex-start; padding: 16px;
+  background: var(--card); border: 1px solid var(--line); border-radius: 12px; }
+.alert { color: var(--accent); }

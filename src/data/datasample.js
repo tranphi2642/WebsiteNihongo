@@ -67,3 +67,28 @@ export const VOCAB = [
   { id: "n5-019", lemma: "今日", reading: "きょう", romaji: "kyou", pos: "Danh từ", meaningVi: "hôm nay", exampleJa: "今日はいい天気です。", exampleVi: "Hôm nay trời đẹp." },
   { id: "n5-020", lemma: "天気", reading: "てんき", romaji: "tenki", pos: "Danh từ", meaningVi: "thời tiết", exampleJa: "天気がいいです。", exampleVi: "Thời tiết đẹp." },
 ];
+
+// ===== Người dùng và phân quyền (tạm thời, thay cho bảng user_roles / role_permissions) =====
+// Email dùng miền example.com (miền dành riêng cho ví dụ), không phải người thật.
+
+export const ROLES = ["learner", "premium", "editor", "admin"];
+
+/**
+ * Quyền của từng vai trò, liệt kê tường minh (không kế thừa) để đọc là biết ngay vai trò làm được gì.
+ * Phải khớp bảng role_permissions trong supabase/migrations/0002_roles_permissions.sql.
+ * @type {Record<string, string[]>}
+ */
+export const ROLE_PERMISSIONS = {
+  learner: [],
+  premium: ["content.read_premium"],
+  editor: ["content.read_premium", "content.write", "content.review"],
+  admin: ["content.read_premium", "content.write", "content.review", "content.publish", "users.manage"],
+};
+
+/** @type {{ id: string, email: string, displayName: string, role: string }[]} */
+export const SAMPLE_USERS = [
+  { id: "u-learner", email: "learner@example.com", displayName: "Học viên mẫu", role: "learner" },
+  { id: "u-premium", email: "premium@example.com", displayName: "Học viên Premium mẫu", role: "premium" },
+  { id: "u-editor", email: "editor@example.com", displayName: "Biên tập viên mẫu", role: "editor" },
+  { id: "u-admin", email: "admin@example.com", displayName: "Quản trị viên mẫu", role: "admin" },
+];
