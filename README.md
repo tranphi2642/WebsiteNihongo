@@ -8,12 +8,14 @@ Next.js (App Router, TypeScript) + Supabase (Postgres, Auth, RLS).
 ## Chạy thử
 ```bash
 npm install
-cp .env.example .env.local   # để trống thì dùng dữ liệu mẫu trong src/data
 npm run dev
 npm test                     # test logic ôn tập và dữ liệu mẫu
 ```
 
-## Cơ sở dữ liệu
+## Dữ liệu hiện tại
+Tạm thời mọi trang lấy nội dung từ `src/data/datasample.js` qua `src/lib/content.ts`. Chưa nối CSDL; khi nối chỉ sửa `content.ts`.
+
+## Cơ sở dữ liệu (chưa nối)
 1. Chạy `supabase/migrations/0001_n5_schema.sql` trên dự án Supabase.
 2. Chạy `supabase/seed.sql` (sinh từ `src/data`). Kana là `published`; từ vựng và câu ví dụ là `draft` cho đến khi người rà soát tiếng Nhật duyệt.
 
