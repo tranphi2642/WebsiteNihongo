@@ -20,6 +20,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
     { href: "/vocab", label: "Từ vựng" },
     { href: "/kanji", label: "Kanji" },
     { href: "/grammar", label: "Ngữ pháp" },
+    { href: "/progress", label: "Tiến độ" },
     ...(user && can(user.role, "content.read_premium") ? [{ href: "/premium", label: "Premium" }] : []),
     ...(user && can(user.role, "content.write") ? [{ href: "/editor", label: "Biên tập" }] : []),
     ...(user && can(user.role, "users.manage") ? [{ href: "/admin", label: "Quản trị" }] : []),

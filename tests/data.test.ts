@@ -70,3 +70,34 @@ test("chọn giọng: ưu tiên ja-JP, chấp nhận ja khác, không có thì u
   assert.deepEqual(pickJapaneseVoice([{ lang: "ja" }]), { lang: "ja" });
   assert.equal(pickJapaneseVoice([{ lang: "vi-VN" }]), undefined);
 });
+
+import { addDays, computeStreak, countMastered, dayKey, lastDays, percent } from "../src/lib/progress.ts";
+
+test("tiến độ: dayKey theo giờ địa phương, đúng định dạng", () => {
+  assert.equal(dayKey(new Date(2026, 11, 5, 23, 59)), "2026-12-05");
+  assert.equal(dayKey(addDays(new Date(2026, 11, 31), 1)), "2027-01-01");
+});
+
+test("tiến độ: chuỗi ngày giữ khi hôm nay chưa học, ngắt khi bỏ cách ngày", () => {
+  const today = new Date(2026, 11, 21);
+  assert.equal(computeStreak({}, today), 0);
+  assert.equal(computeStreak({ "2026-12-21": 3, "2026-12-20": 1, "2026-12-19": 2 }, today), 3);
+  assert.equal(computeStreak({ "2026-12-20": 1, "2026-12-19": 2 }, today), 2); // hôm nay chưa học vẫn giữ chuỗi
+  assert.equal(computeStreak({ "2026-12-21": 1, "2026-12-19": 2 }, today), 1); // hôm qua trống: ngắt
+  assert.equal(computeStreak({ "2026-12-19": 2 }, today), 0); // bỏ hai ngày: mất chuỗi
+});
+
+test("tiến độ: lastDays đủ 14 ngày, mới nhất ở cuối, mức màu đúng", () => {
+  const days = lastDays({ "2026-12-21": 12, "2026-12-20": 4 }, new Date(2026, 11, 21), 14);
+  assert.equal(days.length, 14);
+  assert.equal(days[13].key, "2026-12-21");
+  assert.equal(days[13].level, 2);
+  assert.equal(days[12].level, 1);
+  assert.equal(days[0].level, 0);
+});
+
+test("tiến độ: đếm đã thuộc và phần trăm", () => {
+  assert.equal(countMastered(["a", "b", "c"], { a: 3, b: 2, c: 5 }), 2);
+  assert.equal(percent(1, 3), 33);
+  assert.equal(percent(0, 0), 0);
+});

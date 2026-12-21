@@ -1,8 +1,8 @@
 import Link from "next/link";
-import { getKana, getVocab } from "@/lib/content";
+import { getGrammar, getKana, getKanji, getVocab } from "@/lib/content";
 
 export default async function Home() {
-  const [kana, vocab] = await Promise.all([getKana(), getVocab()]);
+  const [kana, vocab, kanji, grammar] = await Promise.all([getKana(), getVocab(), getKanji(), getGrammar()]);
   return (
     <>
       <section className="hero">
@@ -16,6 +16,9 @@ export default async function Home() {
       <div className="home-links">
         <Link href="/kana"><strong>Bảng kana</strong><br />{kana.length} ký tự hiragana và katakana, bấm để nghe mẫu.</Link>
         <Link href="/vocab"><strong>Thẻ từ vựng</strong><br />{vocab.length} từ N5 kèm câu ví dụ, có danh sách tra cứu.</Link>
+        <Link href="/kanji"><strong>Kanji</strong><br />{kanji.length} chữ N5, xem âm đọc, Hán Việt, nghe phát âm.</Link>
+        <Link href="/grammar"><strong>Ngữ pháp</strong><br />{grammar.length} mẫu câu cơ bản kèm ví dụ để nghe.</Link>
+        <Link href="/progress"><strong>Tiến độ</strong><br />Chuỗi ngày học và số mục đã thuộc.</Link>
       </div>
     </>
   );

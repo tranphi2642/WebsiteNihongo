@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import type { Kanji } from "@/data/kanji";
 import { filterKanji } from "@/lib/kanji-filter";
 import SpeakButton from "./SpeakButton";
+import { recordActivity } from "@/lib/progress";
 
 const STORAGE_KEY = "nihongo-n5-kanji-known";
 
@@ -32,6 +33,7 @@ export default function KanjiBrowser({ kanji }: { kanji: Kanji[] }) {
   function toggleKnown(id: string) {
     const next = isKnown(id) ? known.filter((x) => x !== id) : [...known, id];
     setKnown(next);
+    if (!isKnown(id)) recordActivity(); // chỉ tính khi đánh dấu thêm, không tính khi bỏ đánh dấu
     try { localStorage.setItem(STORAGE_KEY, JSON.stringify(next)); } catch { /* bỏ qua */ }
   }
 

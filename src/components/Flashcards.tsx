@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import type { Vocab } from "@/data/vocab";
 import { buildQueue, review, type Boxes, type Rating } from "@/lib/srs";
+import { recordActivity } from "@/lib/progress";
 
 const STORAGE_KEY = "nihongo-n5-boxes";
 
@@ -37,6 +38,7 @@ export default function Flashcards({ vocab }: { vocab: Vocab[] }) {
     setQueue(next.queue);
     setBoxes(next.boxes);
     setFlipped(false);
+    recordActivity();
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(next.boxes));
     } catch {

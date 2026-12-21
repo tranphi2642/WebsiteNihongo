@@ -156,3 +156,15 @@ small { color: var(--muted); }
 .panel .grammar-pattern { font-size: 1.2rem; margin: 0 0 8px; }
 .grammar-ex { font-size: 1.2rem; margin: 8px 0 0; }
 @media (max-width: 760px) { .kanji-layout { grid-template-columns: 1fr; } .kanji-detail { position: static; } }
+
+/* Tiến độ */
+.stat-grid { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); }
+.stat { font-size: 1.8rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.skill-row { display: grid; grid-template-columns: 90px 1fr 70px; gap: 12px; align-items: center; margin-bottom: 12px; }
+.skill-note { grid-column: 2 / 4; margin-top: -8px; }
+.bar { height: 10px; background: var(--line); border-radius: 5px; overflow: hidden; }
+.bar > i { display: block; height: 100%; background: var(--accent); }
+.cal { display: grid; grid-template-columns: repeat(14, minmax(0, 1fr)); gap: 6px; }
+.cal i { aspect-ratio: 1; border-radius: 4px; background: var(--line); display: block; }
+.cal i.lv1 { background: color-mix(in srgb, var(--accent) 40%, var(--card)); }
+.cal i.lv2 { background: var(--accent); }
