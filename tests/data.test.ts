@@ -52,3 +52,21 @@ test("ngữ pháp: id duy nhất, đủ trường, mọi ví dụ có kana", () 
     assert.equal(g.reviewStatus, "draft");
   }
 });
+
+import { filterKanji } from "../src/lib/kanji-filter.ts";
+import { pickJapaneseVoice } from "../src/lib/speech.ts";
+
+test("lọc kanji: theo chữ, Hán Việt không dấu, âm Kun; rỗng thì trả hết", () => {
+  assert.equal(filterKanji(KANJI, "").length, 103);
+  assert.ok(filterKanji(KANJI, "日").some((k) => k.char === "日"));
+  assert.ok(filterKanji(KANJI, "nhat").some((k) => k.char === "日"));
+  assert.ok(filterKanji(KANJI, "ĐẠI").some((k) => k.char === "大"));
+  assert.ok(filterKanji(KANJI, "やま").some((k) => k.char === "山"));
+  assert.equal(filterKanji(KANJI, "zzzz").length, 0);
+});
+
+test("chọn giọng: ưu tiên ja-JP, chấp nhận ja khác, không có thì undefined", () => {
+  assert.deepEqual(pickJapaneseVoice([{ lang: "en-US" }, { lang: "ja_JP" }]), { lang: "ja_JP" });
+  assert.deepEqual(pickJapaneseVoice([{ lang: "ja" }]), { lang: "ja" });
+  assert.equal(pickJapaneseVoice([{ lang: "vi-VN" }]), undefined);
+});

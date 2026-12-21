@@ -138,3 +138,21 @@ small { color: var(--muted); }
 .foot { font-size: 13px; color: var(--muted); margin: 8px 0 0; }
 :root { --warn-bg: #fff6e0; --warn-line: #8a5a00; --warn-fg: #4a3000; }
 @media (prefers-color-scheme: dark) { :root { --warn-bg: #2d2410; --warn-line: #d9a441; --warn-fg: #f3d9a0; } }
+
+/* Kanji và ngữ pháp */
+.search { width: 100%; padding: 10px 12px; margin: 8px 0 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--card); color: var(--fg); font: inherit; }
+.kanji-layout { display: grid; gap: 24px; grid-template-columns: minmax(0, 1fr) minmax(260px, 340px); align-items: start; }
+.kanji-grid { display: grid; gap: 6px; grid-template-columns: repeat(auto-fill, minmax(52px, 1fr)); }
+.kanji-cell { font-size: 1.5rem; padding: 8px 0; border: 1px solid var(--line); border-radius: 8px; background: var(--card); color: var(--fg); cursor: pointer; }
+.kanji-cell:hover { border-color: var(--accent); }
+.kanji-cell.known { border-color: var(--ok); }
+.kanji-cell.active { outline: 2px solid var(--accent); outline-offset: 1px; }
+.kanji-detail { position: sticky; top: 16px; }
+.kanji-big { font-size: 5rem; line-height: 1.1; }
+.kanji-detail dl { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; margin: 12px 0; }
+.kanji-detail dt { color: var(--muted); }
+.kanji-detail dd { margin: 0; }
+.grammar-list { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+.panel .grammar-pattern { font-size: 1.2rem; margin: 0 0 8px; }
+.grammar-ex { font-size: 1.2rem; margin: 8px 0 0; }
+@media (max-width: 760px) { .kanji-layout { grid-template-columns: 1fr; } .kanji-detail { position: static; } }
