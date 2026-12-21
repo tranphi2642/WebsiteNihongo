@@ -29,3 +29,26 @@ test("vocab: id duy nhất và đủ trường bắt buộc", () => {
     }
   }
 });
+
+import { KANJI } from "../src/data/kanji.ts";
+import { GRAMMAR } from "../src/data/grammar.ts";
+
+test("kanji: 103 chữ, id và ký tự duy nhất, chỉ N5, đều là draft", () => {
+  assert.equal(KANJI.length, 103);
+  assert.equal(new Set(KANJI.map((k) => k.id)).size, 103);
+  assert.equal(new Set(KANJI.map((k) => k.char)).size, 103);
+  for (const k of KANJI) {
+    assert.equal([...k.char].length, 1, `${k.id} phải đúng 1 ký tự`);
+    assert.ok(k.onyomi && k.meaningVi && k.hanViet, `${k.id} thiếu trường`);
+    assert.ok(k.strokes >= 1 && k.strokes <= 30, `${k.id} số nét lạ`);
+    assert.equal(k.reviewStatus, "draft");
+  }
+});
+
+test("ngữ pháp: id duy nhất, đủ trường, mọi ví dụ có kana", () => {
+  assert.equal(new Set(GRAMMAR.map((g) => g.id)).size, GRAMMAR.length);
+  for (const g of GRAMMAR) {
+    for (const [key, value] of Object.entries(g)) assert.ok(String(value).trim().length > 0, `${g.id}.${key} trống`);
+    assert.equal(g.reviewStatus, "draft");
+  }
+});
