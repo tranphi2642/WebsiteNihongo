@@ -107,3 +107,16 @@ import { vocabSummary } from "../src/lib/progress.ts";
 test("tóm tắt từ vựng: mới, cần ôn, đã thuộc", () => {
   assert.deepEqual(vocabSummary(["a", "b", "c", "d"], { b: 0, c: 1, d: 3 }), { fresh: 1, due: 2, mastered: 1 });
 });
+
+import { buildRows } from "../src/lib/kana-grid.ts";
+
+test("lưới kana: 10 hàng x 5 cột, ô trống đúng chỗ, đủ 46 ký tự", () => {
+  for (const script of ["hiragana", "katakana"] as const) {
+    const rows = buildRows(KANA, script);
+    assert.equal(rows.length, 10);
+    assert.ok(rows.every((r) => r.length === 5));
+    assert.equal(rows.flat().filter(Boolean).length, 46);
+    assert.equal(rows[7][1], null); // hàng ya, cột i
+    assert.equal(rows[9][2]?.romaji, "n");
+  }
+});

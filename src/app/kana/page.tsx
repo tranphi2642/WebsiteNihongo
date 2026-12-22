@@ -7,7 +7,7 @@ export default async function KanaPage() {
   return (
     <>
       <h1>Bảng kana</h1>
-      <p className="lead">Bấm vào một ký tự để nghe phát âm mẫu.</p>
+      <p className="lead">Chọn một ký tự để xem chi tiết và nghe mẫu.</p>
       <KanaBoard kana={kana} />
     </>
   );

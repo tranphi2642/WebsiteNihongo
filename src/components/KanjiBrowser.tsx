@@ -38,7 +38,7 @@ export default function KanjiBrowser({ kanji }: { kanji: Kanji[] }) {
   }
 
   return (
-    <div className="kanji-layout">
+    <div className="split">
       <div>
         <label htmlFor="kanji-q" className="progress">Đã nhớ {known.length}/{kanji.length}</label>
         <input
@@ -60,8 +60,8 @@ export default function KanjiBrowser({ kanji }: { kanji: Kanji[] }) {
       </div>
 
       {current && (
-        <aside className="panel kanji-detail" aria-live="polite">
-          <div className="kanji-big" lang="ja">{current.char}</div>
+        <aside className="panel detail-panel" aria-live="polite">
+          <div className="detail-big" lang="ja">{current.char}</div>
           <p><b>{current.hanViet}</b> · {current.meaningVi}</p>
           <dl>
             <dt>Âm On</dt><dd lang="ja">{current.onyomi}</dd>

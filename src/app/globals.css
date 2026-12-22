@@ -48,7 +48,7 @@ button:hover { border-color: var(--accent); }
 button:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .tabs { display: flex; gap: 8px; margin-bottom: 16px; }
 .tabs button[aria-pressed="true"] { background: var(--accent); color: var(--bg); border-color: var(--accent); }
-.kana-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; max-width: 520px; }
+.kana-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
 .kana-cell { display: flex; flex-direction: column; align-items: center; padding: 10px 4px; }
 .kana-cell .ch { font-size: 1.8rem; line-height: 1.2; }
 .kana-cell .ro { font-size: 0.8rem; color: var(--muted); }
@@ -142,21 +142,23 @@ small { color: var(--muted); }
 
 /* Kanji và ngữ pháp */
 .search { width: 100%; padding: 10px 12px; margin: 8px 0 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--card); color: var(--fg); font: inherit; }
-.kanji-layout { display: grid; gap: 24px; grid-template-columns: minmax(0, 1fr) minmax(260px, 340px); align-items: start; }
+/* Bố cục danh sách + panel chi tiết, dùng chung cho Kana và Kanji */
+.split { display: grid; gap: 24px; grid-template-columns: minmax(0, 1fr) minmax(260px, var(--aside, 340px)); align-items: start; }
+.kana-split { --aside: 400px; }
 .kanji-grid { display: grid; gap: 6px; grid-template-columns: repeat(auto-fill, minmax(52px, 1fr)); }
 .kanji-cell { font-size: 1.5rem; padding: 8px 0; border: 1px solid var(--line); border-radius: 8px; background: var(--card); color: var(--fg); cursor: pointer; }
 .kanji-cell:hover { border-color: var(--accent); }
 .kanji-cell.known { border-color: var(--ok); }
-.kanji-cell.active { outline: 2px solid var(--accent); outline-offset: 1px; }
-.kanji-detail { position: sticky; top: 16px; }
-.kanji-big { font-size: 5rem; line-height: 1.1; }
-.kanji-detail dl { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; margin: 12px 0; }
-.kanji-detail dt { color: var(--muted); }
-.kanji-detail dd { margin: 0; }
+.kanji-cell.active, .kana-cell.active { outline: 2px solid var(--accent); outline-offset: 1px; }
+.detail-panel { position: sticky; top: 16px; }
+.detail-big { font-size: 5rem; line-height: 1.1; }
+.detail-panel dl { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; margin: 12px 0; }
+.detail-panel dt { color: var(--muted); }
+.detail-panel dd { margin: 0; }
 .grammar-list { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
 .panel .grammar-pattern { font-size: 1.2rem; margin: 0 0 8px; }
 .grammar-ex { font-size: 1.2rem; margin: 8px 0 0; }
-@media (max-width: 760px) { .kanji-layout { grid-template-columns: 1fr; } .kanji-detail { position: static; } }
+@media (max-width: 760px) { .split { grid-template-columns: 1fr; } .detail-panel { position: static; } }
 
 /* Tiến độ */
 .stat-grid { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); }

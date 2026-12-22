@@ -2,55 +2,58 @@
 
 import { useState } from "react";
 import type { KanaItem, KanaScript } from "@/data/kana";
+import { buildRows } from "@/lib/kana-grid";
+import SpeakButton from "./SpeakButton";
 
-// Dựng lại lưới gojūon 5 cột từ danh sách phẳng; ô trống ở hàng ya/wa giữ chỗ để cột thẳng hàng.
-const COLUMNS = ["a", "i", "u", "e", "o"];
-const GRID_ROWS: { group: string; slots: (string | null)[] }[] = [
-  { group: "a", slots: ["a", "i", "u", "e", "o"] },
-  { group: "ka", slots: ["ka", "ki", "ku", "ke", "ko"] },
-  { group: "sa", slots: ["sa", "shi", "su", "se", "so"] },
-  { group: "ta", slots: ["ta", "chi", "tsu", "te", "to"] },
-  { group: "na", slots: ["na", "ni", "nu", "ne", "no"] },
-  { group: "ha", slots: ["ha", "hi", "fu", "he", "ho"] },
-  { group: "ma", slots: ["ma", "mi", "mu", "me", "mo"] },
-  { group: "ya", slots: ["ya", null, "yu", null, "yo"] },
-  { group: "ra", slots: ["ra", "ri", "ru", "re", "ro"] },
-  { group: "wa", slots: ["wa", null, "n", null, "wo"] },
-];
-
-function speak(text: string) {
-  // Web Speech API có thể không có (trình duyệt cũ) hoặc thiếu giọng ja-JP: bỏ qua im lặng, không báo lỗi.
-  if (typeof window === "undefined" || !("speechSynthesis" in window)) return;
-  window.speechSynthesis.cancel();
-  const u = new SpeechSynthesisUtterance(text);
-  u.lang = "ja-JP";
-  window.speechSynthesis.speak(u);
-}
+const SCRIPT_LABEL: Record<KanaScript, string> = { hiragana: "Hiragana", katakana: "Katakana" };
 
 export default function KanaBoard({ kana }: { kana: KanaItem[] }) {
   const [script, setScript] = useState<KanaScript>("hiragana");
-  const byRomaji = new Map(kana.filter((k) => k.script === script).map((k) => [k.romaji, k]));
+  // Lưu romaji thay vì ký tự: đổi Hiragana/Katakana vẫn đứng ở cùng một âm.
+  const [romaji, setRomaji] = useState("a");
+
+  const rows = buildRows(kana, script);
+  const row = rows.find((r) => r.some((k) => k?.romaji === romaji)) ?? rows[0];
+  const current = row?.find((k) => k?.romaji === romaji);
 
   return (
-    <>
-      <div className="tabs" role="group" aria-label="Chọn bộ chữ">
-        <button aria-pressed={script === "hiragana"} onClick={() => setScript("hiragana")}>Hiragana</button>
-        <button aria-pressed={script === "katakana"} onClick={() => setScript("katakana")}>Katakana</button>
+    <div className="split kana-split">
+      <div>
+        <div className="tabs" role="group" aria-label="Chọn bộ chữ">
+          {(Object.keys(SCRIPT_LABEL) as KanaScript[]).map((s) => (
+            <button key={s} type="button" aria-pressed={script === s} onClick={() => setScript(s)}>
+              {SCRIPT_LABEL[s]}
+            </button>
+          ))}
+        </div>
+        <div className="kana-grid" role="group" aria-label={`Bảng ${SCRIPT_LABEL[script]}`}>
+          {rows.flatMap((cells, r) =>
+            cells.map((item, c) =>
+              item ? (
+                <button
+                  key={item.romaji} type="button"
+                  className={`kana-cell${item.romaji === romaji ? " active" : ""}`}
+                  aria-pressed={item.romaji === romaji}
+                  onClick={() => setRomaji(item.romaji)}
+                >
+                  <span className="ch" lang="ja">{item.char}</span>
+                  <span className="ro">{item.romaji}</span>
+                </button>
+              ) : (
+                <span key={`empty-${r}-${c}`} className="kana-empty" aria-hidden="true" />
+              ),
+            ),
+          )}
+        </div>
       </div>
-      <div className="kana-grid" aria-label={`Bảng ${script}`}>
-        {GRID_ROWS.flatMap((row) =>
-          row.slots.map((romaji, i) => {
-            const item = romaji ? byRomaji.get(romaji) : undefined;
-            if (!item) return <span key={`${row.group}-${COLUMNS[i]}`} className="kana-empty" aria-hidden="true" />;
-            return (
-              <button key={`${row.group}-${COLUMNS[i]}`} className="kana-cell" onClick={() => speak(item.char)}>
-                <span className="ch" lang="ja">{item.char}</span>
-                <span className="ro">{item.romaji}</span>
-              </button>
-            );
-          }),
-        )}
-      </div>
-    </>
+
+      {current && (
+        <aside className="panel detail-panel" aria-live="polite">
+          <div className="detail-big" lang="ja">{current.char}</div>
+          <p><b>{current.romaji}</b> · {SCRIPT_LABEL[script]} · hàng <span lang="ja">{row[0]?.char}</span></p>
+          <SpeakButton text={current.char} label="Nghe mẫu" />
+        </aside>
+      )}
+    </div>
   );
 }
