@@ -16,10 +16,16 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   // Menu chỉ là gợi ý giao diện; quyền thật vẫn được kiểm tra lại ở từng trang.
   const links = [
     { href: "/", label: "Trang chủ" },
-    { href: "/kana", label: "Bảng kana" },
+    { href: "/kana", label: "Kana và phát âm" },
     { href: "/vocab", label: "Từ vựng" },
     { href: "/kanji", label: "Kanji" },
     { href: "/grammar", label: "Ngữ pháp" },
+    { href: "/listening", label: "Nghe" },
+    { href: "/mindmap", label: "Mindmap" },
+    { href: "/mock-test", label: "Luyện thi" },
+  ];
+  // Các mục theo vai trò nằm ở khu người dùng (bên phải), không chen vào thanh điều hướng học tập của wireframe.
+  const extra = [
     { href: "/progress", label: "Tiến độ" },
     ...(user && can(user.role, "content.read_premium") ? [{ href: "/premium", label: "Premium" }] : []),
     ...(user && can(user.role, "content.write") ? [{ href: "/editor", label: "Biên tập" }] : []),
@@ -29,9 +35,10 @@ export default async function RootLayout({ children }: { children: React.ReactNo
     <html lang="vi">
       <body>
         <header className="topbar">
-          <Link href="/" className="brand">Nihongo N5</Link>
+          <Link href="/" className="brand">日本語 <span>N5</span></Link>
           <NavLinks links={links} />
           <div className="usermenu">
+            {extra.map((l) => <Link key={l.href} href={l.href} className="cta-sm">{l.label}</Link>)}
             {user ? (
               <>
                 <span>{user.displayName} <span className="badge">{ROLE_LABEL[user.role]}</span></span>

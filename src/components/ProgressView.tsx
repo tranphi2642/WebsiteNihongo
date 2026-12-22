@@ -46,7 +46,7 @@ export default function ProgressView({ vocabIds, kanjiIds }: Props) {
         {skills.map((s) => (
           <div key={s.label} className="skill-row">
             <span>{s.label}</span>
-            <div className="bar" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={percent(s.done, s.total)} aria-label={s.label}>
+            <div className="meter" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={percent(s.done, s.total)} aria-label={s.label}>
               <i style={{ width: `${percent(s.done, s.total)}%` }} />
             </div>
             <span>{s.done}/{s.total}</span>

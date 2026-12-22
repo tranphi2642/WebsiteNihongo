@@ -101,3 +101,9 @@ test("tiến độ: đếm đã thuộc và phần trăm", () => {
   assert.equal(percent(1, 3), 33);
   assert.equal(percent(0, 0), 0);
 });
+
+import { vocabSummary } from "../src/lib/progress.ts";
+
+test("tóm tắt từ vựng: mới, cần ôn, đã thuộc", () => {
+  assert.deepEqual(vocabSummary(["a", "b", "c", "d"], { b: 0, c: 1, d: 3 }), { fresh: 1, due: 2, mastered: 1 });
+});

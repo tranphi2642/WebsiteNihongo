@@ -1,10 +1,10 @@
 :root {
-  --bg: #fbfaf7;
+  --bg: #f3f4f6;
   --fg: #1d2330;
-  --muted: #5b6475;
-  --line: #dcd9d0;
+  --muted: #4b5563;
+  --line: #d1d5db;
   --card: #ffffff;
-  --accent: #b3261e;
+  --accent: #b91c1c;
   --ok: #1f7a4d;
 }
 @media (prefers-color-scheme: dark) {
@@ -27,15 +27,16 @@ body {
   line-height: 1.6;
 }
 .topbar {
-  display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between;
-  padding: 12px max(16px, env(safe-area-inset-left, 0px));
-  border-bottom: 1px solid var(--line);
+  display: flex; align-items: center; gap: 32px; min-height: 56px;
+  padding: 0 max(32px, env(safe-area-inset-left, 0px));
+  background: var(--card); border-bottom: 1px solid var(--line);
 }
-.brand { font-weight: 700; color: var(--accent); text-decoration: none; }
-.topbar nav { display: flex; gap: 16px; }
-.topbar nav a { color: var(--fg); text-decoration: none; }
-.topbar nav a:hover { text-decoration: underline; }
-main { max-width: 960px; margin: 0 auto; padding: 24px max(16px, env(safe-area-inset-left, 0px)); }
+.brand { font-weight: 700; font-size: 18px; white-space: nowrap; color: var(--fg); text-decoration: none; }
+.brand span { color: var(--accent); }
+.topbar nav { flex: 1; display: flex; align-items: stretch; gap: 20px; font-size: 14px; min-height: 56px; overflow-x: auto; }
+.topbar nav a { display: flex; align-items: center; white-space: nowrap; color: var(--muted); text-decoration: none; border-bottom: 3px solid transparent; }
+.topbar nav a:hover { color: var(--fg); }
+main { max-width: 1200px; margin: 0 auto; padding: 32px max(32px, env(safe-area-inset-left, 0px)); }
 .footer { text-align: center; color: var(--muted); font-size: 13px; padding: 24px 16px; }
 h1 { font-size: 1.6rem; margin: 0 0 8px; text-wrap: balance; }
 .lead { color: var(--muted); margin: 0 0 24px; }
@@ -73,7 +74,7 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outlin
 .home-links a:hover { border-color: var(--accent); }
 
 /* Điều hướng, trang chủ, bảng */
-.topbar nav a[aria-current="page"] { color: var(--accent); font-weight: 600; }
+.topbar nav a[aria-current="page"] { color: var(--fg); font-weight: 600; border-bottom-color: var(--accent); }
 .hero { padding: 24px 0 32px; }
 .hero h1 { font-size: clamp(1.8rem, 5vw, 2.6rem); }
 .btn {
@@ -162,9 +163,26 @@ small { color: var(--muted); }
 .stat { font-size: 1.8rem; font-weight: 700; font-variant-numeric: tabular-nums; }
 .skill-row { display: grid; grid-template-columns: 90px 1fr 70px; gap: 12px; align-items: center; margin-bottom: 12px; }
 .skill-note { grid-column: 2 / 4; margin-top: -8px; }
-.bar { height: 10px; background: var(--line); border-radius: 5px; overflow: hidden; }
-.bar > i { display: block; height: 100%; background: var(--accent); }
+.meter { height: 10px; background: var(--line); border-radius: 5px; overflow: hidden; }
+.meter > i { display: block; height: 100%; background: var(--accent); }
 .cal { display: grid; grid-template-columns: repeat(14, minmax(0, 1fr)); gap: 6px; }
 .cal i { aspect-ratio: 1; border-radius: 4px; background: var(--line); display: block; }
 .cal i.lv1 { background: color-mix(in srgb, var(--accent) 40%, var(--card)); }
 .cal i.lv2 { background: var(--accent); }
+
+/* Trang chủ theo wireframe Main: cột chính + cột phụ 340px */
+.home-grid { display: flex; gap: 24px; align-items: flex-start; }
+.home-main { flex: 1; min-width: 0; display: grid; gap: 24px; }
+.home-side { width: 340px; flex: none; display: grid; gap: 16px; }
+.today { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 24px; }
+.today h1 { font-size: 28px; line-height: 1.2; margin: 4px 0 8px; }
+.btn.cta { background: var(--accent); color: #fff; border-color: var(--accent); font-weight: 600; padding: 14px 24px; white-space: nowrap; }
+.skill-grid { display: grid; gap: 16px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.skill-card { display: block; padding: 16px; color: var(--fg); text-decoration: none; }
+.skill-card:hover { border-color: var(--accent); }
+.skill-icon { width: 40px; height: 40px; border-radius: 8px; background: var(--line); display: flex; align-items: center; justify-content: center; font-size: 20px; }
+.skill-card .name { margin-top: 12px; font-weight: 600; }
+.skill-card .meter { margin-top: 12px; height: 8px; }
+.btn.outline { display: block; text-align: center; border: 2px solid var(--accent); color: var(--accent); font-weight: 600; margin-top: 16px; }
+.cta-sm { color: var(--muted); font-size: 13px; }
+@media (max-width: 900px) { .home-grid { flex-direction: column; } .home-side { width: 100%; } .skill-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .today { flex-direction: column; align-items: flex-start; } }

@@ -46,6 +46,18 @@ export function countMastered(ids: string[], boxes: Boxes): number {
   return ids.filter((id) => (boxes[id] ?? 0) >= MASTERED_BOX).length;
 }
 
+// Từ vựng: "mới" = chưa chấm lần nào; "cần ôn" = đã học nhưng chưa thuộc (hộp 1..MASTERED_BOX-1, hoặc 0 sau khi chọn Quên).
+export function vocabSummary(ids: string[], boxes: Boxes): { fresh: number; due: number; mastered: number } {
+  let fresh = 0, due = 0, mastered = 0;
+  for (const id of ids) {
+    const b = boxes[id];
+    if (b === undefined) fresh++;
+    else if (b >= MASTERED_BOX) mastered++;
+    else due++;
+  }
+  return { fresh, due, mastered };
+}
+
 export function percent(done: number, total: number): number {
   return total > 0 ? Math.round((done / total) * 100) : 0;
 }
