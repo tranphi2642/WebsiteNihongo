@@ -9,22 +9,44 @@ import SpeakButton from "./SpeakButton";
 
 const RATINGS: [Rating, string][] = [[1, "Quên"], [2, "Khó"], [3, "Tốt"], [4, "Dễ"]];
 
+// Mặc định theo wireframe, riêng furigana tắt để mặt trước không lộ cách đọc.
+const DEFAULT_PREFS = { furigana: false, autoSpeak: true, reverse: false };
+type Prefs = typeof DEFAULT_PREFS;
+const PREF_LABELS: [keyof Prefs, string][] = [
+  ["furigana", "Hiện furigana"],
+  ["autoSpeak", "Tự động phát âm khi lật thẻ"],
+  ["reverse", "Học theo chiều Việt sang Nhật"],
+];
+
 export default function Flashcards({ vocab }: { vocab: Vocab[] }) {
   const [boxes, setBoxes] = useState<Boxes>({});
   const [queue, setQueue] = useState<string[]>([]);
   const [flipped, setFlipped] = useState(false);
   const [ready, setReady] = useState(false);
+  const [prefs, setPrefs] = useState<Prefs>(DEFAULT_PREFS);
 
   // Đọc localStorage sau khi mount để HTML từ server và lần render đầu của client khớp nhau (tránh lỗi hydration).
   useEffect(() => {
     const saved = readJson<Boxes>(KEYS.boxes, {});
     setBoxes(saved);
+    setPrefs({ ...DEFAULT_PREFS, ...readJson<Partial<Prefs>>(KEYS.vocabPrefs, {}) });
     setQueue(buildQueue(vocab.map((v) => v.id), saved));
     setReady(true);
   }, [vocab]);
 
   const byId = new Map(vocab.map((v) => [v.id, v]));
   const current = queue[0] ? byId.get(queue[0]) : undefined;
+
+  function togglePref(key: keyof Prefs) {
+    const next = { ...prefs, [key]: !prefs[key] };
+    setPrefs(next);
+    if (key === "reverse") setFlipped(false); // đổi chiều học thì úp thẻ lại
+    try {
+      localStorage.setItem(KEYS.vocabPrefs, JSON.stringify(next));
+    } catch {
+      /* bỏ qua: không lưu được tùy chọn */
+    }
+  }
 
   function rate(rating: Rating) {
     const next = review(queue, boxes, rating);
@@ -50,7 +72,13 @@ export default function Flashcards({ vocab }: { vocab: Vocab[] }) {
     }
   }
 
-  const speechText = current ? (flipped ? `${current.lemma}。${current.exampleJa}` : current.lemma) : "";
+  // Chiều Việt sang Nhật: chưa lật thì không phát âm, vì âm thanh chính là đáp án.
+  const speechText = !current || (prefs.reverse && !flipped) ? "" : flipped ? `${current.lemma}。${current.exampleJa}` : current.lemma;
+
+  const autoText = prefs.autoSpeak && flipped ? current?.lemma : undefined;
+  useEffect(() => {
+    if (autoText) speak(autoText);
+  }, [autoText]);
 
   // Phím tắt. Không có mảng phụ thuộc: gắn lại sau mỗi render để luôn đọc state mới nhất.
   useEffect(() => {
@@ -64,7 +92,7 @@ export default function Flashcards({ vocab }: { vocab: Vocab[] }) {
         e.preventDefault();
         setFlipped((f) => !f);
       } else if (e.key.toLowerCase() === "r") {
-        speak(speechText);
+        if (speechText) speak(speechText);
       } else if (flipped) {
         const hit = RATINGS.find(([r]) => String(r) === e.key);
         if (hit) rate(hit[0]);
@@ -78,11 +106,18 @@ export default function Flashcards({ vocab }: { vocab: Vocab[] }) {
 
   const stats = vocabSummary(vocab.map((v) => v.id), boxes);
 
+  const word = current && (
+    <span className="lemma" lang="ja">
+      {prefs.furigana && current.reading !== current.lemma ? <ruby>{current.lemma}<rt>{current.reading}</rt></ruby> : current.lemma}
+    </span>
+  );
+
   return (
     <div className="split vocab-split">
       <div>
         <div className="deck-head">
-          <span>Đã thuộc {stats.mastered}/{vocab.length} từ · còn {queue.length} thẻ trong lượt</span>
+          <h1>Từ vựng N5 › <b>Tất cả từ</b></h1>
+          <span>Đã thuộc {stats.mastered}/{vocab.length} · còn {queue.length} thẻ</span>
           <div className="meter" aria-hidden="true"><i style={{ width: `${percent(stats.mastered, vocab.length)}%` }} /></div>
         </div>
 
@@ -96,13 +131,14 @@ export default function Flashcards({ vocab }: { vocab: Vocab[] }) {
             <div className="faces">
               <button type="button" className="panel face" onClick={() => setFlipped(true)}>
                 <span className="badge face-label">Mặt trước</span>
-                <span className="lemma" lang="ja">{current.lemma}</span>
+                {prefs.reverse ? <span className="reading">{current.meaningVi}</span> : word}
                 <small>Nhấn hoặc bấm Space để lật thẻ</small>
               </button>
-              <div className={`panel face${flipped ? " revealed" : ""}`} aria-live="polite">
+              <div className={`panel face back${flipped ? " revealed" : ""}`} aria-live="polite">
                 <span className="badge face-label">Mặt sau</span>
                 {flipped ? (
                   <>
+                    {prefs.reverse && word}
                     <div className="reading" lang="ja">{current.reading}</div>
                     <small>{current.romaji}</small>
                     <div className="meaning">{current.meaningVi}</div>
@@ -140,6 +176,18 @@ export default function Flashcards({ vocab }: { vocab: Vocab[] }) {
             <div><div className="stat">{stats.due}</div><small>Đang học</small></div>
             <div><div className="stat">{stats.mastered}</div><small>Đã thuộc</small></div>
           </div>
+        </div>
+        <div className="panel deck-options">
+          <h2>Bộ thẻ</h2>
+          {/* Dữ liệu chưa chia bài nên mới có một bộ. */}
+          <select aria-label="Bộ thẻ" disabled>
+            <option>Tất cả từ N5 ({vocab.length})</option>
+          </select>
+          {PREF_LABELS.map(([key, label]) => (
+            <label key={key}>
+              <input type="checkbox" checked={prefs[key]} onChange={() => togglePref(key)} /> {label}
+            </label>
+          ))}
         </div>
         <div className="panel">
           <h2>Phím tắt</h2>

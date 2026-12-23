@@ -6,11 +6,12 @@ export default async function VocabPage() {
   const vocab = await getVocab();
   return (
     <>
-      <h1>Từ vựng N5</h1>
-      <p className="lead">Lật thẻ, tự đánh giá mức nhớ. Từ khó sẽ quay lại sớm hơn.</p>
       <Flashcards vocab={vocab} />
-      <h2 className="section-title">Danh sách {vocab.length} từ</h2>
-      <VocabTable vocab={vocab} />
+      {/* Bảng tra cứu không có trong wireframe nên gập lại, vẫn mở được khi cần. */}
+      <details className="datatable">
+        <summary>Danh sách {vocab.length} từ</summary>
+        <VocabTable vocab={vocab} />
+      </details>
     </>
   );
 }

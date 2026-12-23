@@ -159,9 +159,14 @@ small { color: var(--muted); }
 /* Thẻ từ vựng theo wireframe: hai mặt thẻ + hàng nút chấm, cột phải 332px */
 .vocab-split { --aside: 332px; }
 .deck-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 16px; font-size: 13px; color: var(--muted); }
+.deck-head h1 { flex: 1; margin: 0; font-size: 14px; font-weight: 400; }
+.deck-head h1 b { color: var(--fg); }
 .deck-head .meter { width: 200px; height: 8px; }
 .faces { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
 .face { position: relative; min-height: 320px; padding: 48px 24px 24px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; text-align: center; }
+.face.back.revealed { justify-content: flex-start; }
+.face .speak { margin-top: auto; display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.face .speak .btn { font-size: 13px; font-weight: 600; border-color: var(--fg); }
 .face.revealed { border: 2px solid var(--accent); }
 .face-label { position: absolute; left: 16px; top: 16px; }
 .face .lemma { font-size: 4.5rem; font-weight: 700; line-height: 1.1; }
@@ -173,6 +178,9 @@ small { color: var(--muted); }
 .ratings .rate-3 { border: 2px solid var(--accent); background: color-mix(in srgb, var(--accent) 12%, var(--card)); }
 .ratings button:disabled { opacity: 0.5; cursor: default; }
 .side-panels { display: grid; gap: 16px; }
+.deck-options { display: grid; gap: 12px; }
+.deck-options select { font: inherit; font-size: 14px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--card); color: var(--fg); }
+.deck-options label { display: flex; align-items: center; gap: 8px; font-size: 14px; min-height: 28px; }
 .counts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 12px; text-align: center; }
 .counts > div { border: 1px solid var(--line); border-radius: 8px; padding: 8px; }
 @media (max-width: 760px) { .faces { grid-template-columns: 1fr; } }

@@ -8,6 +8,7 @@ export const KEYS = {
   boxes: "nihongo-n5-boxes",
   kanjiKnown: "nihongo-n5-kanji-known",
   activity: "nihongo-n5-activity",
+  vocabPrefs: "nihongo-n5-vocab-prefs",
 } as const;
 
 // Dùng giờ địa phương, không dùng toISOString (UTC) vì sẽ lệch ngày với người ở UTC+7 sau 17h.
