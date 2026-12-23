@@ -152,6 +152,13 @@ small { color: var(--muted); }
 .kanji-cell.active, .kana-cell.active { outline: 2px solid var(--accent); outline-offset: 1px; }
 .detail-panel { position: sticky; top: 16px; }
 .detail-big { font-size: 5rem; line-height: 1.1; }
+/* Đầu panel Kana theo wireframe: chữ lớn bên trái, thông tin và nút nghe bên phải */
+.kana-split .detail-panel { padding: 24px; }
+.detail-head { display: flex; align-items: center; gap: 24px; }
+.detail-head .detail-big { font-size: 6rem; font-weight: 700; line-height: 1; }
+.detail-title { font-size: 1.25rem; font-weight: 600; }
+.detail-sub { font-size: 13px; color: var(--muted); }
+.detail-head .btn { margin-top: 12px; font-size: 14px; font-weight: 600; border-color: var(--fg); }
 .detail-panel dl { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; margin: 12px 0; }
 .detail-panel dt { color: var(--muted); }
 .detail-panel dd { margin: 0; }

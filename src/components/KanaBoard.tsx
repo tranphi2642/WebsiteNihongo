@@ -49,9 +49,14 @@ export default function KanaBoard({ kana }: { kana: KanaItem[] }) {
 
       {current && (
         <aside className="panel detail-panel" aria-live="polite">
-          <div className="detail-big" lang="ja">{current.char}</div>
-          <p><b>{current.romaji}</b> · {SCRIPT_LABEL[script]} · hàng <span lang="ja">{row[0]?.char}</span></p>
-          <SpeakButton text={current.char} label="Nghe mẫu" />
+          <div className="detail-head">
+            <div className="detail-big" lang="ja">{current.char}</div>
+            <div>
+              <div className="detail-title">{current.romaji}</div>
+              <div className="detail-sub">{SCRIPT_LABEL[script]} · hàng <span lang="ja">{row[0]?.char}</span></div>
+              <SpeakButton text={current.char} label="Nghe mẫu" />
+            </div>
+          </div>
         </aside>
       )}
     </div>
