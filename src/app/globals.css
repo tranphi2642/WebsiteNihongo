@@ -53,18 +53,7 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outlin
 .kana-cell .ch { font-size: 1.8rem; line-height: 1.2; }
 .kana-cell .ro { font-size: 0.8rem; color: var(--muted); }
 .kana-empty { visibility: hidden; }
-.card {
-  background: var(--card); border: 1px solid var(--line); border-radius: 12px;
-  padding: 32px 20px; text-align: center; min-height: 220px;
-  display: flex; flex-direction: column; justify-content: center; gap: 8px;
-}
-.card .lemma { font-size: 2.6rem; }
-.card .reading { font-size: 1.3rem; }
-.card .meaning { font-size: 1.2rem; font-weight: 600; }
-.card .example { color: var(--muted); }
 .row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
-.rate-1 { border-color: var(--accent); }
-.rate-4 { border-color: var(--ok); }
 .progress { color: var(--muted); margin-bottom: 12px; }
 .home-links { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
 .home-links a {
@@ -166,6 +155,27 @@ small { color: var(--muted); }
 .panel .grammar-pattern { font-size: 1.2rem; margin: 0 0 8px; }
 .grammar-ex { font-size: 1.2rem; margin: 8px 0 0; }
 @media (max-width: 760px) { .split { grid-template-columns: 1fr; } .detail-panel { position: static; } }
+
+/* Thẻ từ vựng theo wireframe: hai mặt thẻ + hàng nút chấm, cột phải 332px */
+.vocab-split { --aside: 332px; }
+.deck-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 16px; font-size: 13px; color: var(--muted); }
+.deck-head .meter { width: 200px; height: 8px; }
+.faces { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+.face { position: relative; min-height: 320px; padding: 48px 24px 24px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; text-align: center; }
+.face.revealed { border: 2px solid var(--accent); }
+.face-label { position: absolute; left: 16px; top: 16px; }
+.face .lemma { font-size: 4.5rem; font-weight: 700; line-height: 1.1; }
+.face .reading { font-size: 2rem; font-weight: 700; }
+.face .meaning { font-size: 1.25rem; font-weight: 600; margin: 0; }
+.face .example { width: 100%; border-top: 1px solid var(--line); margin-top: 8px; padding-top: 12px; font-size: 1.1rem; }
+.ratings { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: 16px; }
+.ratings button { display: flex; flex-direction: column; align-items: center; padding: 12px; }
+.ratings .rate-3 { border: 2px solid var(--accent); background: color-mix(in srgb, var(--accent) 12%, var(--card)); }
+.ratings button:disabled { opacity: 0.5; cursor: default; }
+.side-panels { display: grid; gap: 16px; }
+.counts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 12px; text-align: center; }
+.counts > div { border: 1px solid var(--line); border-radius: 8px; padding: 8px; }
+@media (max-width: 760px) { .faces { grid-template-columns: 1fr; } }
 
 /* Tiến độ */
 .stat-grid { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); }

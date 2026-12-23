@@ -24,6 +24,13 @@ export function reinsertPosition(rating: Rating, queueLength: number, newBox: nu
   return Math.min(8, queueLength);
 }
 
+// Nhãn dưới nút chấm: nói đúng điều hộp Leitner sẽ làm (đếm theo thẻ, chưa có lịch theo ngày).
+export function ratingHint(rating: Rating, queueLength: number, box: number): string {
+  const position = reinsertPosition(rating, queueLength - 1, nextBox(box, rating));
+  if (position === null) return "xong lượt này";
+  return position === 0 ? "gặp lại ngay" : `sau ${position} thẻ`;
+}
+
 // Hàng đợi ban đầu: các thẻ chưa thuộc, hộp thấp ôn trước, cùng hộp giữ thứ tự gốc.
 export function buildQueue(ids: string[], boxes: Boxes): string[] {
   return ids

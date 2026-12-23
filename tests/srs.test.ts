@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { buildQueue, nextBox, reinsertPosition, review } from "../src/lib/srs.ts";
+import { buildQueue, nextBox, ratingHint, reinsertPosition, review } from "../src/lib/srs.ts";
 
 test("nextBox: Quên về 0, Khó giữ tối thiểu 1, Tốt +1, Dễ +2, trần là 5", () => {
   assert.equal(nextBox(3, 1), 0);
@@ -46,4 +46,10 @@ test("review: không sửa đối tượng đầu vào", () => {
   review(queue, boxes, 3);
   assert.deepEqual(queue, ["a", "b"]);
   assert.deepEqual(boxes, { a: 0 });
+});
+
+test("ratingHint: khớp vị trí chèn lại của review", () => {
+  assert.equal(ratingHint(1, 11, 0), "sau 2 thẻ");
+  assert.equal(ratingHint(3, 11, 2), "xong lượt này");
+  assert.equal(ratingHint(1, 1, 0), "gặp lại ngay");
 });
