@@ -131,16 +131,15 @@ small { color: var(--muted); }
 
 /* Kanji và ngữ pháp */
 .search { width: 100%; padding: 10px 12px; margin: 8px 0 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--card); color: var(--fg); font: inherit; }
-/* Bố cục danh sách + panel chi tiết, dùng chung cho Kana và Kanji */
+/* Bố cục danh sách + panel chi tiết, dùng chung cho Kana và Từ vựng */
 .split { display: grid; gap: 24px; grid-template-columns: minmax(0, 1fr) minmax(260px, var(--aside, 340px)); align-items: start; }
 .kana-split { --aside: 400px; }
-.kanji-grid { display: grid; gap: 6px; grid-template-columns: repeat(auto-fill, minmax(52px, 1fr)); }
+.kanji-grid { display: grid; gap: 8px; grid-template-columns: repeat(5, minmax(0, 1fr)); max-height: 480px; overflow-y: auto; padding: 3px; }
 .kanji-cell { font-size: 1.5rem; padding: 8px 0; border: 1px solid var(--line); border-radius: 8px; background: var(--card); color: var(--fg); cursor: pointer; }
 .kanji-cell:hover { border-color: var(--accent); }
 .kanji-cell.known { border-color: var(--ok); }
 .kanji-cell.active, .kana-cell.active { outline: 2px solid var(--accent); outline-offset: 1px; }
 .detail-panel { position: sticky; top: 16px; }
-.detail-big { font-size: 5rem; line-height: 1.1; }
 /* Đầu panel Kana theo wireframe: chữ lớn bên trái, thông tin và nút nghe bên phải */
 .kana-split .detail-panel { padding: 24px; }
 .detail-head { display: flex; align-items: center; gap: 24px; }
@@ -158,9 +157,6 @@ small { color: var(--muted); }
 .recorder { display: grid; gap: 8px; }
 .recorder-row { display: flex; align-items: center; gap: 12px; }
 .recorder audio { width: 100%; }
-.detail-panel dl { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; margin: 12px 0; }
-.detail-panel dt { color: var(--muted); }
-.detail-panel dd { margin: 0; }
 .grammar-list { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
 .panel .grammar-pattern { font-size: 1.2rem; margin: 0 0 8px; }
 .grammar-ex { font-size: 1.2rem; margin: 8px 0 0; }
@@ -186,7 +182,6 @@ small { color: var(--muted); }
 .ratings { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: 16px; }
 .ratings button { display: flex; flex-direction: column; align-items: center; padding: 12px; }
 .ratings .rate-3 { border: 2px solid var(--accent); background: color-mix(in srgb, var(--accent) 12%, var(--card)); }
-.ratings button:disabled { opacity: 0.5; cursor: default; }
 .side-panels { display: grid; gap: 16px; }
 .deck-options { display: grid; gap: 12px; }
 .deck-options select { font: inherit; font-size: 14px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--card); color: var(--fg); }
@@ -194,6 +189,36 @@ small { color: var(--muted); }
 .counts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 12px; text-align: center; }
 .counts > div { border: 1px solid var(--line); border-radius: 8px; padding: 8px; }
 @media (max-width: 760px) { .faces { grid-template-columns: 1fr; } }
+
+/* Kanji theo wireframe: danh sách 320px, chi tiết, luyện viết và bài tập 300px */
+.kanji-layout { display: grid; grid-template-columns: 320px minmax(0, 1fr) 300px; gap: 24px; align-items: start; }
+.kanji-list { display: flex; flex-direction: column; gap: 12px; padding: 20px; }
+.kanji-list .search { margin: 0; }
+.chips { display: flex; gap: 8px; font-size: 13px; }
+.chip { border: 1px solid var(--line); border-radius: 999px; padding: 3px 12px; font-size: 13px; }
+.chip.on, .chip[aria-pressed="true"] { border: 2px solid var(--accent); font-weight: 600; }
+.kanji-detail { display: flex; flex-direction: column; gap: 20px; padding: 24px; }
+.kanji-head { display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start; }
+.kanji-big { width: 140px; height: 140px; display: flex; align-items: center; justify-content: center; border: 2px dashed var(--line); border-radius: 8px; font-size: 6rem; font-weight: 700; line-height: 1; }
+.kanji-info { flex: 1; min-width: 180px; display: grid; grid-template-columns: 80px 1fr; gap: 6px 12px; margin: 0; font-size: 14px; }
+.kanji-info dt { color: var(--muted); }
+.kanji-info dd { margin: 0; }
+.kanji-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.kanji-actions .btn { font-size: 13px; font-weight: 600; padding: 8px 14px; }
+button:disabled { opacity: 0.5; cursor: default; }
+.kanji-words { border-top: 1px solid var(--line); padding-top: 16px; }
+.kanji-words ul { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 8px; }
+.kanji-words li { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; border: 1px solid var(--line); border-radius: 8px; padding: 10px 14px; }
+.kanji-words li b { font-size: 20px; }
+.writing, .quiz, .quiz-body { display: grid; gap: 8px; }
+.quiz > button { text-align: left; font-size: 14px; }
+.quiz-body { border-top: 1px solid var(--line); padding-top: 8px; }
+.quiz-body p { margin: 0; font-weight: 600; }
+.quiz-body button.right { border: 2px solid var(--ok); opacity: 1; }
+.quiz-body button.wrong { border: 2px solid var(--accent); opacity: 1; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (max-width: 1100px) { .kanji-layout { grid-template-columns: 300px minmax(0, 1fr); } .kanji-layout .side-panels { grid-column: 1 / -1; } }
+@media (max-width: 760px) { .kanji-layout { grid-template-columns: minmax(0, 1fr); } }
 
 /* Tiến độ */
 .stat-grid { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); }
