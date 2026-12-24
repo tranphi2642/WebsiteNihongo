@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import type { Kanji } from "@/data/kanji";
 import { filterKanji } from "@/lib/kanji-filter";
+import StrokeAnimation from "./StrokeAnimation";
 import SpeakButton from "./SpeakButton";
 import WritingPad from "./WritingPad";
 import KanjiQuiz from "./KanjiQuiz";
@@ -26,6 +27,7 @@ export default function KanjiBrowser({ kanji, vocab }: { kanji: Kanji[]; vocab: 
   const [selectedId, setSelectedId] = useState(kanji[0]?.id ?? "");
   const [known, setKnown] = useState<string[]>([]);
   const [onlyUnknown, setOnlyUnknown] = useState(false);
+  const [animate, setAnimate] = useState(false);
 
   // Đọc sau mount để HTML server và client khớp nhau (tránh lỗi hydration).
   useEffect(() => { setKnown(load()); }, []);
@@ -74,7 +76,9 @@ export default function KanjiBrowser({ kanji, vocab }: { kanji: Kanji[]; vocab: 
         <>
           <section className="panel kanji-detail" aria-label="Chi tiết kanji">
             <div className="kanji-head" aria-live="polite">
-              <div className="kanji-big" lang="ja">{current.char}</div>
+              <div className="kanji-big" lang="ja">
+                {animate ? <StrokeAnimation key={current.char} char={current.char} /> : current.char}
+              </div>
               <dl className="kanji-info">
                 <dt>Hán Việt</dt><dd><b>{current.hanViet}</b></dd>
                 <dt>Nghĩa</dt><dd>{current.meaningVi}</dd>
@@ -89,7 +93,10 @@ export default function KanjiBrowser({ kanji, vocab }: { kanji: Kanji[]; vocab: 
               <button type="button" className="btn" onClick={() => toggleKnown(current.id)}>
                 {isKnown(current.id) ? "Bỏ đánh dấu đã nhớ" : "Đánh dấu đã nhớ"}
               </button>
-              {["Xem hoạt họa nét", "Thêm vào thẻ ôn tập", "Thêm vào mindmap"].map((label) => (
+              <button type="button" className="btn" aria-pressed={animate} onClick={() => setAnimate(!animate)}>
+                {animate ? "Ẩn hoạt họa nét" : "Xem hoạt họa nét"}
+              </button>
+              {["Thêm vào thẻ ôn tập", "Thêm vào mindmap"].map((label) => (
                 <button key={label} type="button" className="btn" disabled title="Sắp có">{label}</button>
               ))}
             </div>

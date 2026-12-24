@@ -37,6 +37,7 @@ body {
 .topbar nav a { display: flex; align-items: center; white-space: nowrap; color: var(--muted); text-decoration: none; border-bottom: 3px solid transparent; }
 .topbar nav a:hover { color: var(--fg); }
 main { max-width: 1200px; margin: 0 auto; padding: 32px max(32px, env(safe-area-inset-left, 0px)); }
+.footer a { color: inherit; }
 .footer { text-align: center; color: var(--muted); font-size: 13px; padding: 24px 16px; }
 h1 { font-size: 1.6rem; margin: 0 0 8px; text-wrap: balance; }
 .lead { color: var(--muted); margin: 0 0 24px; }
@@ -149,7 +150,13 @@ small { color: var(--muted); }
 .detail-head .btn { margin-top: 12px; font-size: 14px; font-weight: 600; border-color: var(--fg); }
 .detail-head .speak small { display: block; }
 .kana-split .detail-panel { display: flex; flex-direction: column; gap: 12px; }
-.coming { height: 88px; display: flex; align-items: center; justify-content: center; border: 2px dashed var(--line); border-radius: 8px; font-size: 13px; color: var(--muted); }
+.stroke-box { display: flex; justify-content: center; align-items: center; min-height: 144px; border: 2px dashed var(--line); border-radius: 8px; }
+.strokes { display: block; border: 0; padding: 0; background: none; width: 136px; height: 136px; color: var(--fg); }
+.strokes svg { display: block; width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+.strokes .ghost { opacity: 0.12; }
+.strokes .draw { stroke-dasharray: 1; stroke-dashoffset: 1; opacity: 0; animation: draw-stroke 0.6s ease forwards; }
+@keyframes draw-stroke { from { opacity: 1; } to { opacity: 1; stroke-dashoffset: 0; } }
+@media (prefers-reduced-motion: reduce) { .strokes .draw { animation: none; opacity: 1; stroke-dashoffset: 0; } }
 .pad { position: relative; }
 .pad canvas { display: block; width: 100%; height: 200px; border: 2px dashed var(--line); border-radius: 8px; color: var(--fg); touch-action: none; cursor: crosshair; }
 .pad .btn { position: absolute; right: 8px; bottom: 8px; font-size: 13px; padding: 6px 12px; }

@@ -3,6 +3,7 @@
 import { useState } from "react";
 import type { KanaItem, KanaScript } from "@/data/kana";
 import { buildRows } from "@/lib/kana-grid";
+import StrokeAnimation from "./StrokeAnimation";
 import SpeakButton from "./SpeakButton";
 import VoiceRecorder from "./VoiceRecorder";
 import WritingPad from "./WritingPad";
@@ -60,8 +61,9 @@ export default function KanaBoard({ kana }: { kana: KanaItem[] }) {
               <SpeakButton text={current.char} label="Nghe mẫu" />
             </div>
           </div>
-          {/* Chờ chốt nguồn dữ liệu nét chữ (liên quan giấy phép). */}
-          <div className="coming">Hoạt họa thứ tự nét: sắp có</div>
+          <div className="stroke-box">
+            <StrokeAnimation key={current.char} char={current.char} />
+          </div>
           <WritingPad key={current.char} label={`Ô viết thử chữ ${current.char}`} />
           <h2 className="detail-section">Luyện phát âm</h2>
           <VoiceRecorder key={`rec-${current.char}`} text={current.char} />

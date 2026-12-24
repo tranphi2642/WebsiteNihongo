@@ -50,7 +50,8 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           </div>
         </header>
         <main>{children}</main>
-        <footer className="footer">Nội dung tự biên soạn. Không liên kết với kỳ thi JLPT.</footer>
+        <footer className="footer">Nội dung tự biên soạn. Không liên kết với kỳ thi JLPT.
+          {" "}Dữ liệu nét chữ: <a href="https://kanjivg.tagaini.net/">KanjiVG</a> (<a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>).</footer>
       </body>
     </html>
   );
