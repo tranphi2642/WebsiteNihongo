@@ -7,6 +7,7 @@ export type Activity = Record<string, number>;
 export const KEYS = {
   boxes: "nihongo-n5-boxes",
   kanjiKnown: "nihongo-n5-kanji-known",
+  grammarKnown: "nihongo-n5-grammar-known",
   activity: "nihongo-n5-activity",
   vocabPrefs: "nihongo-n5-vocab-prefs",
 } as const;

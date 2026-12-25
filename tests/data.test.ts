@@ -45,10 +45,17 @@ test("kanji: 103 chữ, id và ký tự duy nhất, chỉ N5, đều là draft",
   }
 });
 
-test("ngữ pháp: id duy nhất, đủ trường, mọi ví dụ có kana", () => {
+test("ngữ pháp: id duy nhất, đủ trường, ví dụ có kana, bài tập hợp lệ", () => {
   assert.equal(new Set(GRAMMAR.map((g) => g.id)).size, GRAMMAR.length);
   for (const g of GRAMMAR) {
-    for (const [key, value] of Object.entries(g)) assert.ok(String(value).trim().length > 0, `${g.id}.${key} trống`);
+    for (const [key, value] of Object.entries(g)) assert.ok(value.length, `${g.id} thiếu ${key}`);
+    for (const e of g.examples) assert.ok(e.ja && e.kana && e.vi, `${g.id} ví dụ thiếu trường`);
+    for (const q of g.exercises) {
+      assert.equal(q.question.split("＿＿").length, 2, `${g.id} phải có đúng 1 chỗ trống`);
+      assert.equal(new Set(q.options).size, 4, `${g.id} cần 4 lựa chọn khác nhau`);
+      assert.ok(q.options.includes(q.answer), `${g.id} đáp án không nằm trong lựa chọn`);
+      assert.ok(q.vi && q.explain, `${g.id} bài tập thiếu nghĩa hoặc giải thích`);
+    }
     assert.equal(g.reviewStatus, "draft");
   }
 });

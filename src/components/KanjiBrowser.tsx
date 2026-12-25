@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import type { Kanji } from "@/data/kanji";
 import { filterKanji } from "@/lib/kanji-filter";
 import StrokeAnimation from "./StrokeAnimation";
@@ -8,41 +8,19 @@ import SpeakButton from "./SpeakButton";
 import WritingPad from "./WritingPad";
 import KanjiQuiz from "./KanjiQuiz";
 import type { Vocab } from "@/data/vocab";
-import { recordActivity } from "@/lib/progress";
-
-const STORAGE_KEY = "nihongo-n5-kanji-known";
-
-function load(): string[] {
-  try {
-    const raw = localStorage.getItem(STORAGE_KEY);
-    const v = raw ? JSON.parse(raw) : [];
-    return Array.isArray(v) ? v.filter((x) => typeof x === "string") : [];
-  } catch {
-    return []; // localStorage bị chặn: vẫn dùng được, chỉ không lưu
-  }
-}
+import { KEYS } from "@/lib/progress";
+import { useKnownIds } from "@/lib/useKnownIds";
 
 export default function KanjiBrowser({ kanji, vocab }: { kanji: Kanji[]; vocab: Vocab[] }) {
   const [query, setQuery] = useState("");
   const [selectedId, setSelectedId] = useState(kanji[0]?.id ?? "");
-  const [known, setKnown] = useState<string[]>([]);
+  const { known, isKnown, toggleKnown } = useKnownIds(KEYS.kanjiKnown);
   const [onlyUnknown, setOnlyUnknown] = useState(false);
   const [animate, setAnimate] = useState(false);
 
-  // Đọc sau mount để HTML server và client khớp nhau (tránh lỗi hydration).
-  useEffect(() => { setKnown(load()); }, []);
-
   const current = kanji.find((k) => k.id === selectedId) ?? kanji[0];
-  const isKnown = (id: string) => known.includes(id);
   const shown = filterKanji(kanji, query).filter((k) => !onlyUnknown || !isKnown(k.id));
   const words = current ? vocab.filter((v) => v.lemma.includes(current.char)) : [];
-
-  function toggleKnown(id: string) {
-    const next = isKnown(id) ? known.filter((x) => x !== id) : [...known, id];
-    setKnown(next);
-    if (!isKnown(id)) recordActivity(); // chỉ tính khi đánh dấu thêm, không tính khi bỏ đánh dấu
-    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(next)); } catch { /* bỏ qua */ }
-  }
 
   return (
     <div className="kanji-layout">

@@ -182,23 +182,218 @@ export const KANJI = [
 ];
 
 /**
- * Ngữ pháp N5 (mẫu, draft). Giải thích và câu ví dụ tự soạn, không sao chép từ sách hay đề thi. Cần reviewer duyệt.
- * @type {{ id: string, pattern: string, meaningVi: string, explanationVi: string, exampleKana: string, exampleJa: string, exampleVi: string, level: string, source: string, license: string, reviewStatus: string }[]}
+ * Ngữ pháp N5 (mẫu, draft). Giải thích, ví dụ và bài tập tự soạn, không sao chép từ sách hay đề thi. Cần reviewer duyệt.
+ * @type {import("./grammar").Grammar[]}
  */
 export const GRAMMAR = [
-  { id: "g5-001", pattern: "N1 は N2 です", meaningVi: "A là B", explanationVi: "Câu khẳng định cơ bản. は đọc là 'wa', đánh dấu chủ đề; です làm câu lịch sự.", exampleKana: "わたしはがくせいです。", exampleJa: "私は学生です。", exampleVi: "Tôi là học sinh.", level: "N5", source: "Tự soạn", license: "original", reviewStatus: "draft" },
-  { id: "g5-002", pattern: "N1 の N2", meaningVi: "N2 của N1", explanationVi: "の nối hai danh từ, N1 bổ nghĩa cho N2 (sở hữu, thuộc về).", exampleKana: "これはせんせいのほんです。", exampleJa: "これは先生の本です。", exampleVi: "Đây là sách của thầy giáo.", level: "N5", source: "Tự soạn", license: "original", reviewStatus: "draft" },
-  { id: "g5-003", pattern: "N と N", meaningVi: "N và N", explanationVi: "と nối các danh từ ngang hàng, nghĩa là 'và'.", exampleKana: "パンとコーヒーをかいます。", exampleJa: "パンとコーヒーを買います。", exampleVi: "Tôi mua bánh mì và cà phê.", level: "N5", source: "Tự soạn", license: "original", reviewStatus: "draft" },
-  { id: "g5-004", pattern: "N を V ます", meaningVi: "Làm V với N", explanationVi: "を đánh dấu tân ngữ (đối tượng trực tiếp) của động từ.", exampleKana: "あさごはんをたべます。", exampleJa: "朝ごはんを食べます。", exampleVi: "Tôi ăn bữa sáng.", level: "N5", source: "Tự soạn", license: "original", reviewStatus: "draft" },
-  { id: "g5-005", pattern: "N に/へ いきます", meaningVi: "Đi đến N", explanationVi: "に hoặc へ (đọc là 'e') chỉ nơi đến. Cũng dùng với きます、かえります.", exampleKana: "ともだちのうちにいきます。", exampleJa: "友だちの家に行きます。", exampleVi: "Tôi đến nhà bạn.", level: "N5", source: "Tự soạn", license: "original", reviewStatus: "draft" },
-  { id: "g5-006", pattern: "N で V ます", meaningVi: "Làm V tại N", explanationVi: "で chỉ nơi diễn ra hành động (khác に chỉ nơi tồn tại/đích đến).", exampleKana: "としょかんでほんをよみます。", exampleJa: "図書館で本を読みます。", exampleVi: "Tôi đọc sách ở thư viện.", level: "N5", source: "Tự soạn", license: "original", reviewStatus: "draft" },
-  { id: "g5-007", pattern: "V ません", meaningVi: "Không làm V", explanationVi: "Dạng phủ định lịch sự ở hiện tại/tương lai của V ます.", exampleKana: "きょうはがっこうにいきません。", exampleJa: "今日は学校に行きません。", exampleVi: "Hôm nay tôi không đến trường.", level: "N5", source: "Tự soạn", license: "original", reviewStatus: "draft" },
-  { id: "g5-008", pattern: "V ました / V ませんでした", meaningVi: "Đã / đã không làm V", explanationVi: "Quá khứ khẳng định và phủ định, lịch sự.", exampleKana: "きのう、えきでともだちにあいました。", exampleJa: "昨日、駅で友だちに会いました。", exampleVi: "Hôm qua tôi đã gặp bạn ở nhà ga.", level: "N5", source: "Tự soạn", license: "original", reviewStatus: "draft" },
-  { id: "g5-009", pattern: "V ましょう", meaningVi: "Cùng làm V nhé", explanationVi: "Rủ rê, đề nghị cùng làm gì.", exampleKana: "いっしょにたべましょう。", exampleJa: "一緒に食べましょう。", exampleVi: "Cùng ăn nhé.", level: "N5", source: "Tự soạn", license: "original", reviewStatus: "draft" },
-  { id: "g5-010", pattern: "V たいです", meaningVi: "Muốn làm V", explanationVi: "Diễn đạt mong muốn của người nói. Dùng が hoặc を với tân ngữ.", exampleKana: "にほんへいきたいです。", exampleJa: "日本へ行きたいです。", exampleVi: "Tôi muốn đến Nhật Bản.", level: "N5", source: "Tự soạn", license: "original", reviewStatus: "draft" },
-  { id: "g5-011", pattern: "V てください", meaningVi: "Hãy làm V", explanationVi: "Nhờ vả, yêu cầu lịch sự. Dạng て của động từ cần học riêng.", exampleKana: "ここになまえをかいてください。", exampleJa: "ここに名前を書いてください。", exampleVi: "Hãy viết tên vào đây.", level: "N5", source: "Tự soạn", license: "original", reviewStatus: "draft" },
-  { id: "g5-012", pattern: "N が すきです", meaningVi: "Thích N", explanationVi: "が đánh dấu đối tượng của cảm xúc/khả năng như すき、きらい.", exampleKana: "わたしはさかながすきです。", exampleJa: "私は魚が好きです。", exampleVi: "Tôi thích cá.", level: "N5", source: "Tự soạn", license: "original", reviewStatus: "draft" },
-  { id: "g5-013", pattern: "文 から、文", meaningVi: "Vì ~ nên ~", explanationVi: "から nối vế lý do với vế kết quả.", exampleKana: "あめですから、うちにいます。", exampleJa: "雨ですから、家にいます。", exampleVi: "Vì trời mưa nên tôi ở nhà.", level: "N5", source: "Tự soạn", license: "original", reviewStatus: "draft" },
+  {
+    id: "g5-001", pattern: "N1 は N2 です", meaningVi: "A là B",
+    structure: "Danh từ 1 + は + Danh từ 2 + です",
+    explanationVi: "Câu khẳng định cơ bản. は đọc là 'wa', đánh dấu chủ đề; です làm câu lịch sự.",
+    examples: [
+      { ja: "私は学生です。", kana: "わたしはがくせいです。", vi: "Tôi là học sinh." },
+      { ja: "あれは駅です。", kana: "あれはえきです。", vi: "Đằng kia là nhà ga." },
+    ],
+    mistake: "Đọc trợ từ は là \"ha\". Khi làm trợ từ, は đọc là \"wa\".",
+    confusable: "N が N です",
+    exercises: [
+      { question: "私＿＿学生です。", vi: "Tôi là học sinh.", options: ["は", "を", "で", "へ"], answer: "は", explain: "は đánh dấu chủ đề của câu." },
+      { question: "これは本＿＿。", vi: "Đây là quyển sách.", options: ["ます", "です", "ません", "ましょう"], answer: "です", explain: "Sau danh từ dùng です. ます, ません, ましょう chỉ đi với động từ." },
+    ],
+    level: "N5", source: "Tự soạn", license: "original", reviewStatus: "draft",
+  },
+  {
+    id: "g5-002", pattern: "N1 の N2", meaningVi: "N2 của N1",
+    structure: "Danh từ 1 + の + Danh từ 2",
+    explanationVi: "の nối hai danh từ, N1 bổ nghĩa cho N2 (sở hữu, thuộc về).",
+    examples: [
+      { ja: "これは先生の本です。", kana: "これはせんせいのほんです。", vi: "Đây là sách của thầy giáo." },
+      { ja: "日本語の本を読みます。", kana: "にほんごのほんをよみます。", vi: "Tôi đọc sách tiếng Nhật." },
+    ],
+    mistake: "Đảo thứ tự. \"Sách của tôi\" là 私の本, không phải 本の私.",
+    confusable: "N と N",
+    exercises: [
+      { question: "これは私＿＿かばんです。", vi: "Đây là cặp của tôi.", options: ["を", "へ", "の", "で"], answer: "の", explain: "の chỉ sự sở hữu." },
+      { question: "日本語＿＿本を買います。", vi: "Tôi mua sách tiếng Nhật.", options: ["の", "に", "を", "で"], answer: "の", explain: "日本語の bổ nghĩa cho 本." },
+    ],
+    level: "N5", source: "Tự soạn", license: "original", reviewStatus: "draft",
+  },
+  {
+    id: "g5-003", pattern: "N と N", meaningVi: "N và N",
+    structure: "Danh từ + と + Danh từ",
+    explanationVi: "と nối các danh từ ngang hàng, nghĩa là 'và'.",
+    examples: [
+      { ja: "パンとコーヒーを買います。", kana: "パンとコーヒーをかいます。", vi: "Tôi mua bánh mì và cà phê." },
+      { ja: "父と母は元気です。", kana: "ちちとはははげんきです。", vi: "Bố và mẹ tôi khỏe." },
+    ],
+    mistake: "Dùng と để nối hai câu hoặc hai động từ. Ở mẫu này と chỉ nối danh từ.",
+    confusable: "N の N",
+    exercises: [
+      { question: "本＿＿ペンを買います。", vi: "Tôi mua sách và bút.", options: ["を", "で", "と", "へ"], answer: "と", explain: "と nối hai danh từ ngang hàng." },
+      { question: "肉＿＿魚を食べます。", vi: "Tôi ăn thịt và cá.", options: ["と", "を", "へ", "で"], answer: "と", explain: "Liệt kê hai món nên dùng と." },
+    ],
+    level: "N5", source: "Tự soạn", license: "original", reviewStatus: "draft",
+  },
+  {
+    id: "g5-004", pattern: "N を V ます", meaningVi: "Làm hành động V, N là đối tượng",
+    structure: "Danh từ + を + Động từ thể ます",
+    explanationVi: "を đánh dấu tân ngữ (đối tượng trực tiếp) của động từ.",
+    examples: [
+      { ja: "朝ごはんを食べます。", kana: "あさごはんをたべます。", vi: "Tôi ăn bữa sáng." },
+      { ja: "水を飲みます。", kana: "みずをのみます。", vi: "Tôi uống nước." },
+    ],
+    mistake: "Đọc trợ từ を là \"wo\". Khi làm trợ từ, を thường đọc là \"o\", giống お.",
+    confusable: "N が すきです",
+    exercises: [
+      { question: "お茶＿＿飲みます。", vi: "Tôi uống trà.", options: ["へ", "を", "に", "と"], answer: "を", explain: "Trà là đối tượng của hành động uống." },
+      { question: "テレビ＿＿見ます。", vi: "Tôi xem ti vi.", options: ["へ", "と", "を", "に"], answer: "を", explain: "Ti vi là đối tượng của hành động xem." },
+    ],
+    level: "N5", source: "Tự soạn", license: "original", reviewStatus: "draft",
+  },
+  {
+    id: "g5-005", pattern: "N に/へ いきます", meaningVi: "Đi đến N",
+    structure: "Nơi đến + に / へ + いきます",
+    explanationVi: "に hoặc へ (đọc là 'e') chỉ nơi đến. Cũng dùng với きます、かえります.",
+    examples: [
+      { ja: "友だちの家に行きます。", kana: "ともだちのうちにいきます。", vi: "Tôi đến nhà bạn." },
+      { ja: "来年、日本へ行きます。", kana: "らいねん、にほんへいきます。", vi: "Sang năm tôi đi Nhật." },
+    ],
+    mistake: "Dùng で cho nơi đến. で chỉ nơi diễn ra hành động.",
+    confusable: "N で V ます",
+    exercises: [
+      { question: "学校＿＿行きます。", vi: "Tôi đến trường.", options: ["を", "に", "で", "と"], answer: "に", explain: "に chỉ nơi đến." },
+      { question: "うち＿＿帰ります。", vi: "Tôi về nhà.", options: ["へ", "を", "で", "の"], answer: "へ", explain: "へ chỉ hướng đến, đọc là \"e\"." },
+    ],
+    level: "N5", source: "Tự soạn", license: "original", reviewStatus: "draft",
+  },
+  {
+    id: "g5-006", pattern: "N で V ます", meaningVi: "Làm V tại N",
+    structure: "Nơi chốn + で + Động từ thể ます",
+    explanationVi: "で chỉ nơi diễn ra hành động (khác に chỉ nơi tồn tại/đích đến).",
+    examples: [
+      { ja: "図書館で本を読みます。", kana: "としょかんでほんをよみます。", vi: "Tôi đọc sách ở thư viện." },
+      { ja: "レストランで晩ごはんを食べます。", kana: "レストランでばんごはんをたべます。", vi: "Tôi ăn tối ở nhà hàng." },
+    ],
+    mistake: "Dùng に cho nơi diễn ra hành động: 図書館に本を読みます là sai.",
+    confusable: "N に/へ いきます",
+    exercises: [
+      { question: "食堂＿＿昼ごはんを食べます。", vi: "Tôi ăn trưa ở nhà ăn.", options: ["に", "へ", "で", "を"], answer: "で", explain: "Ăn là hành động diễn ra tại nhà ăn." },
+      { question: "公園＿＿テニスをします。", vi: "Tôi chơi quần vợt ở công viên.", options: ["で", "に", "を", "へ"], answer: "で", explain: "で chỉ nơi diễn ra hành động." },
+    ],
+    level: "N5", source: "Tự soạn", license: "original", reviewStatus: "draft",
+  },
+  {
+    id: "g5-007", pattern: "V ません", meaningVi: "Không làm V",
+    structure: "Động từ thể ます, đổi ます thành ません",
+    explanationVi: "Dạng phủ định lịch sự ở hiện tại/tương lai của V ます.",
+    examples: [
+      { ja: "今日は学校に行きません。", kana: "きょうはがっこうにいきません。", vi: "Hôm nay tôi không đến trường." },
+      { ja: "私は肉を食べません。", kana: "わたしはにくをたべません。", vi: "Tôi không ăn thịt." },
+    ],
+    mistake: "Ghép thêm vào sau ます (食べますません). Phải bỏ ます rồi mới thêm ません.",
+    confusable: "V ました / V ませんでした",
+    exercises: [
+      { question: "お酒は飲み＿＿。", vi: "Tôi không uống rượu.", options: ["ました", "ません", "ましょう", "たいです"], answer: "ません", explain: "Phủ định ở hiện tại dùng ません." },
+      { question: "明日は働き＿＿。", vi: "Ngày mai tôi không làm việc.", options: ["ませんでした", "ました", "ません", "ます"], answer: "ません", explain: "明日 là tương lai nên dùng ません." },
+    ],
+    level: "N5", source: "Tự soạn", license: "original", reviewStatus: "draft",
+  },
+  {
+    id: "g5-008", pattern: "V ました / V ませんでした", meaningVi: "Đã / đã không làm V",
+    structure: "Đổi ます thành ました (đã làm) hoặc ませんでした (đã không làm)",
+    explanationVi: "Quá khứ khẳng định và phủ định, lịch sự.",
+    examples: [
+      { ja: "昨日、駅で友だちに会いました。", kana: "きのう、えきでともだちにあいました。", vi: "Hôm qua tôi đã gặp bạn ở nhà ga." },
+      { ja: "朝ごはんを食べませんでした。", kana: "あさごはんをたべませんでした。", vi: "Tôi đã không ăn sáng." },
+    ],
+    mistake: "Vẫn dùng ます khi câu có 昨日 (hôm qua).",
+    confusable: "V ません",
+    exercises: [
+      { question: "昨日、映画を見＿＿。", vi: "Hôm qua tôi đã xem phim.", options: ["ます", "ました", "ません", "ましょう"], answer: "ました", explain: "昨日 là quá khứ nên dùng ました." },
+      { question: "昨日は何も食べ＿＿。", vi: "Hôm qua tôi không ăn gì.", options: ["ません", "ました", "ませんでした", "ます"], answer: "ませんでした", explain: "Phủ định trong quá khứ dùng ませんでした." },
+    ],
+    level: "N5", source: "Tự soạn", license: "original", reviewStatus: "draft",
+  },
+  {
+    id: "g5-009", pattern: "V ましょう", meaningVi: "Cùng làm V nhé",
+    structure: "Động từ thể ます, đổi ます thành ましょう",
+    explanationVi: "Rủ rê, đề nghị cùng làm gì.",
+    examples: [
+      { ja: "一緒に食べましょう。", kana: "いっしょにたべましょう。", vi: "Cùng ăn nhé." },
+      { ja: "少し休みましょう。", kana: "すこしやすみましょう。", vi: "Nghỉ một chút nhé." },
+    ],
+    mistake: "Dùng để nói mong muốn của riêng mình. Khi đó dùng たいです.",
+    confusable: "V たいです",
+    exercises: [
+      { question: "一緒に帰り＿＿。", vi: "Cùng về nhé.", options: ["ました", "ましょう", "ません", "ませんでした"], answer: "ましょう", explain: "ましょう dùng để rủ cùng làm." },
+      { question: "じゃ、始め＿＿。", vi: "Nào, chúng ta bắt đầu thôi.", options: ["ました", "たいです", "ましょう", "ます"], answer: "ましょう", explain: "Đề nghị cùng bắt đầu." },
+    ],
+    level: "N5", source: "Tự soạn", license: "original", reviewStatus: "draft",
+  },
+  {
+    id: "g5-010", pattern: "V たいです", meaningVi: "Muốn làm V",
+    structure: "Động từ thể ます bỏ ます + たいです",
+    explanationVi: "Diễn đạt mong muốn của người nói. Dùng が hoặc を với tân ngữ.",
+    examples: [
+      { ja: "日本へ行きたいです。", kana: "にほんへいきたいです。", vi: "Tôi muốn đến Nhật Bản." },
+      { ja: "水が飲みたいです。", kana: "みずがのみたいです。", vi: "Tôi muốn uống nước." },
+    ],
+    mistake: "Dùng để nói thẳng mong muốn của người thứ ba. たいです chủ yếu cho người nói, hoặc để hỏi người nghe.",
+    confusable: "V ましょう",
+    exercises: [
+      { question: "新しい本を読み＿＿。", vi: "Tôi muốn đọc sách mới.", options: ["ます", "たいです", "ましょう", "ません"], answer: "たいです", explain: "Muốn làm gì dùng たいです." },
+      { question: "すしを食べ＿＿。", vi: "Tôi muốn ăn sushi.", options: ["たいです", "ました", "てください", "ません"], answer: "たいです", explain: "Muốn làm gì dùng たいです." },
+    ],
+    level: "N5", source: "Tự soạn", license: "original", reviewStatus: "draft",
+  },
+  {
+    id: "g5-011", pattern: "V てください", meaningVi: "Hãy làm V",
+    structure: "Động từ thể て + ください",
+    explanationVi: "Nhờ vả, yêu cầu lịch sự. Dạng て của động từ cần học riêng.",
+    examples: [
+      { ja: "ここに名前を書いてください。", kana: "ここになまえをかいてください。", vi: "Hãy viết tên vào đây." },
+      { ja: "ちょっと待ってください。", kana: "ちょっとまってください。", vi: "Xin chờ một chút." },
+    ],
+    mistake: "Ghép てください vào thể ます (書きてください). Đúng là 書いてください.",
+    confusable: "V ましょう",
+    exercises: [
+      { question: "もう一度言って＿＿。", vi: "Hãy nói lại một lần nữa.", options: ["です", "ます", "ください", "ましょう"], answer: "ください", explain: "Nhờ vả lịch sự: thể て + ください." },
+      { question: "ここに名前を＿＿ください。", vi: "Hãy viết tên vào đây.", options: ["書き", "書いて", "書く", "書かない"], answer: "書いて", explain: "書く có thể て là 書いて." },
+    ],
+    level: "N5", source: "Tự soạn", license: "original", reviewStatus: "draft",
+  },
+  {
+    id: "g5-012", pattern: "N が すきです", meaningVi: "Thích N",
+    structure: "Danh từ + が + すきです",
+    explanationVi: "が đánh dấu đối tượng của cảm xúc/khả năng như すき、きらい.",
+    examples: [
+      { ja: "私は魚が好きです。", kana: "わたしはさかながすきです。", vi: "Tôi thích cá." },
+      { ja: "母は音楽が好きです。", kana: "はははおんがくがすきです。", vi: "Mẹ tôi thích âm nhạc." },
+    ],
+    mistake: "Dùng を với すき. Đúng là 魚が好きです.",
+    confusable: "N を V ます",
+    exercises: [
+      { question: "私は猫＿＿好きです。", vi: "Tôi thích mèo.", options: ["を", "が", "で", "へ"], answer: "が", explain: "Đối tượng yêu thích đi với が." },
+      { question: "私はスポーツが＿＿です。", vi: "Tôi thích thể thao.", options: ["好きます", "好く", "好き", "好きました"], answer: "好き", explain: "好き đứng trước です, không chia như động từ thể ます." },
+    ],
+    level: "N5", source: "Tự soạn", license: "original", reviewStatus: "draft",
+  },
+  {
+    id: "g5-013", pattern: "文 から、文", meaningVi: "Vì ~ nên ~",
+    structure: "Câu lý do + から、câu kết quả",
+    explanationVi: "から nối vế lý do với vế kết quả.",
+    examples: [
+      { ja: "雨ですから、家にいます。", kana: "あめですから、うちにいます。", vi: "Vì trời mưa nên tôi ở nhà." },
+      { ja: "暑いですから、水を飲みます。", kana: "あついですから、みずをのみます。", vi: "Vì trời nóng nên tôi uống nước." },
+    ],
+    mistake: "Đặt から sau vế kết quả. から phải đứng ngay sau vế lý do.",
+    confusable: "N から (từ N)",
+    exercises: [
+      { question: "寒いです＿＿、窓を閉めます。", vi: "Vì lạnh nên tôi đóng cửa sổ.", options: ["まで", "から", "の", "を"], answer: "から", explain: "から nêu lý do." },
+      { question: "時間がありません＿＿、タクシーで行きます。", vi: "Vì không có thời gian nên tôi đi taxi.", options: ["まで", "から", "へ", "を"], answer: "から", explain: "から nêu lý do." },
+    ],
+    level: "N5", source: "Tự soạn", license: "original", reviewStatus: "draft",
+  },
 ];
 
 // ===== Người dùng và phân quyền (tạm thời, thay cho bảng user_roles / role_permissions) =====
