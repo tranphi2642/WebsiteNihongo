@@ -1,4 +1,5 @@
 import { GRAMMAR as RAW } from "./datasample.js";
+import type { Question } from "./listening.ts";
 
 export type Grammar = {
   id: string;
@@ -9,7 +10,7 @@ export type Grammar = {
   examples: { ja: string; kana: string; vi: string }[];
   mistake: string;
   confusable: string;
-  exercises: { question: string; vi: string; options: string[]; answer: string; explain: string }[];
+  exercises: Question[];
   level: string;
   source: string;
   license: string;

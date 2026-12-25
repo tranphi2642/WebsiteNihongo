@@ -396,6 +396,81 @@ export const GRAMMAR = [
   },
 ];
 
+/**
+ * Bài nghe N5 (mẫu, draft). Hội thoại và câu hỏi tự soạn. Furigana viết dạng {chữ Hán|cách đọc}.
+ * @type {import("./listening").Listening[]}
+ */
+export const LISTENING = [
+  {
+    id: "l5-001", title: "Chào hỏi", kind: "Hội thoại ngắn",
+    lines: [
+      { speaker: "A", text: "はじめまして。{田中|たなか}です。", vi: "Rất vui được gặp bạn. Tôi là Tanaka." },
+      { speaker: "B", text: "はじめまして。マイです。ベトナムから{来|き}ました。", vi: "Rất vui được gặp anh. Tôi là Mai. Tôi đến từ Việt Nam." },
+      { speaker: "A", text: "マイさんは{学生|がくせい}ですか。", vi: "Mai là học sinh à?" },
+      { speaker: "B", text: "はい、{学生|がくせい}です。{日本語|にほんご}を{勉強|べんきょう}しています。", vi: "Vâng, tôi là học sinh. Tôi đang học tiếng Nhật." },
+      { speaker: "A", text: "そうですか。どうぞよろしくおねがいします。", vi: "Vậy à. Mong được bạn giúp đỡ." },
+      { speaker: "B", text: "こちらこそ、よろしくおねがいします。", vi: "Tôi cũng mong được anh giúp đỡ." },
+    ],
+    questions: [
+      { question: "Mai đến từ đâu?", options: ["Nhật Bản", "Việt Nam", "Trung Quốc", "Hàn Quốc"], answer: "Việt Nam", explain: "Mai nói ベトナムから来ました." },
+      { question: "Mai là gì?", options: ["Giáo viên", "Nhân viên công ty", "Học sinh", "Bác sĩ"], answer: "Học sinh", explain: "Mai trả lời はい、学生です." },
+      { question: "Mai đang học gì?", options: ["Tiếng Nhật", "Tiếng Anh", "Tiếng Trung", "Toán"], answer: "Tiếng Nhật", explain: "Mai nói 日本語を勉強しています." },
+    ],
+    level: "N5", source: "Tự soạn", license: "original", reviewStatus: "draft",
+  },
+  {
+    id: "l5-002", title: "Số và giờ", kind: "Hội thoại ngắn",
+    lines: [
+      { speaker: "A", text: "すみません、{今|いま}{何時|なんじ}ですか。", vi: "Xin lỗi, bây giờ là mấy giờ?" },
+      { speaker: "B", text: "{四時半|よじはん}です。", vi: "4 giờ rưỡi." },
+      { speaker: "A", text: "{映画|えいが}は{何時|なんじ}からですか。", vi: "Phim bắt đầu từ mấy giờ?" },
+      { speaker: "B", text: "{五時|ごじ}からです。", vi: "Từ 5 giờ." },
+      { speaker: "A", text: "じゃあ、あと{三十分|さんじゅっぷん}ありますね。", vi: "Vậy còn 30 phút nữa nhỉ." },
+      { speaker: "B", text: "ええ。コーヒーを{飲|の}みませんか。", vi: "Ừ. Uống cà phê không?" },
+    ],
+    questions: [
+      { question: "Bây giờ là mấy giờ?", options: ["4:00", "5:00", "4:30", "5:30"], answer: "4:30", explain: "四時半 là 4 giờ rưỡi." },
+      { question: "Phim bắt đầu lúc mấy giờ?", options: ["5:00", "4:30", "3:00", "5:30"], answer: "5:00", explain: "映画は五時からです." },
+      { question: "Người B rủ làm gì?", options: ["Xem tivi", "Uống cà phê", "Ăn cơm", "Về nhà"], answer: "Uống cà phê", explain: "コーヒーを飲みませんか là lời mời." },
+    ],
+    level: "N5", source: "Tự soạn", license: "original", reviewStatus: "draft",
+  },
+  {
+    id: "l5-003", title: "Mua sắm", kind: "Hội thoại ngắn",
+    lines: [
+      { speaker: "B", text: "いらっしゃいませ。", vi: "Kính chào quý khách." },
+      { speaker: "A", text: "このりんごはいくらですか。", vi: "Táo này bao nhiêu tiền?" },
+      { speaker: "B", text: "{一|ひと}つ{百円|ひゃくえん}です。", vi: "Một quả 100 yên." },
+      { speaker: "A", text: "じゃあ、{三|みっ}つください。", vi: "Vậy cho tôi 3 quả." },
+      { speaker: "B", text: "はい、{三百円|さんびゃくえん}です。", vi: "Vâng, 300 yên." },
+      { speaker: "A", text: "これでおねがいします。", vi: "Tôi gửi tiền." },
+    ],
+    questions: [
+      { question: "Người A mua gì?", options: ["Cam", "Chuối", "Bánh mì", "Táo"], answer: "Táo", explain: "りんご là quả táo." },
+      { question: "Người A mua mấy quả?", options: ["1", "3", "2", "5"], answer: "3", explain: "三つください là cho 3 cái." },
+      { question: "Tổng cộng bao nhiêu tiền?", options: ["300 yên", "100 yên", "500 yên", "1000 yên"], answer: "300 yên", explain: "三百円 là 300 yên." },
+    ],
+    level: "N5", source: "Tự soạn", license: "original", reviewStatus: "draft",
+  },
+  {
+    id: "l5-004", title: "Hỏi đường", kind: "Hội thoại ngắn",
+    lines: [
+      { speaker: "A", text: "すみません、{駅|えき}はどこですか。", vi: "Xin lỗi, nhà ga ở đâu?" },
+      { speaker: "B", text: "この{道|みち}をまっすぐ{行|い}ってください。", vi: "Hãy đi thẳng đường này." },
+      { speaker: "B", text: "{銀行|ぎんこう}のかどを{右|みぎ}に{曲|ま}がってください。", vi: "Đến góc ngân hàng thì rẽ phải." },
+      { speaker: "A", text: "{歩|ある}いて{何分|なんぷん}ぐらいですか。", vi: "Đi bộ khoảng mấy phút?" },
+      { speaker: "B", text: "{五分|ごふん}ぐらいです。", vi: "Khoảng 5 phút." },
+      { speaker: "A", text: "ありがとうございます。", vi: "Cảm ơn." },
+    ],
+    questions: [
+      { question: "Người A muốn đến đâu?", options: ["Ngân hàng", "Bưu điện", "Nhà ga", "Trường học"], answer: "Nhà ga", explain: "駅はどこですか là hỏi nhà ga." },
+      { question: "Đến góc ngân hàng thì làm gì?", options: ["Rẽ phải", "Rẽ trái", "Đi thẳng", "Quay lại"], answer: "Rẽ phải", explain: "右に曲がってください là rẽ phải." },
+      { question: "Đi bộ mất khoảng bao lâu?", options: ["10 phút", "15 phút", "30 phút", "5 phút"], answer: "5 phút", explain: "五分ぐらい là khoảng 5 phút." },
+    ],
+    level: "N5", source: "Tự soạn", license: "original", reviewStatus: "draft",
+  },
+];
+
 // ===== Người dùng và phân quyền (tạm thời, thay cho bảng user_roles / role_permissions) =====
 // Email dùng miền example.com (miền dành riêng cho ví dụ), không phải người thật.
 export const ROLES = ["learner", "premium", "editor", "admin"];

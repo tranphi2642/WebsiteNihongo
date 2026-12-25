@@ -15,13 +15,28 @@ export function hasJapaneseVoice(): boolean {
   return isSpeechSupported() && pickJapaneseVoice(window.speechSynthesis.getVoices()) !== undefined;
 }
 
-export function speak(text: string): void {
+export const LEARNER_RATE = 0.85; // chậm hơn một chút cho người mới học
+type SpeakOptions = { rate?: number; pitch?: number; onEnd?: () => void; onError?: () => void };
+
+// Giữ tham chiếu tới câu đang đọc: một số trình duyệt thu hồi đối tượng sớm và không gọi onend.
+let active: SpeechSynthesisUtterance | null = null;
+
+export function stopSpeaking(): void {
+  if (isSpeechSupported()) window.speechSynthesis.cancel();
+}
+
+// speed là hệ số so với tốc độ cho người mới học (1 = bình thường trong app).
+export function speak(text: string, { rate = 1, pitch = 1, onEnd, onError }: SpeakOptions = {}): void {
   if (!isSpeechSupported() || !text.trim()) return;
   const synth = window.speechSynthesis;
   synth.cancel(); // bấm liên tục thì đọc câu mới, không xếp hàng chồng chéo
   const u = new SpeechSynthesisUtterance(text);
   u.lang = "ja-JP";
-  u.rate = 0.85; // chậm hơn một chút cho người mới học
+  u.rate = LEARNER_RATE * rate;
+  u.pitch = pitch;
+  u.onend = onEnd ?? null;
+  u.onerror = onError ?? null;
+  active = u;
   const voice = pickJapaneseVoice(synth.getVoices());
   if (voice) u.voice = voice as SpeechSynthesisVoice;
   synth.speak(u);

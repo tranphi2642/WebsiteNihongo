@@ -1,5 +1,12 @@
-import ComingSoon from "@/components/ComingSoon";
+import { getListening } from "@/lib/content";
+import ListeningBrowser from "@/components/ListeningBrowser";
 
-export default function Page() {
-  return <ComingSoon title="Luyện nghe" note="Cần file âm thanh hội thoại tự soạn và bản ghi; sẽ làm sau khi có nội dung nghe." />;
+export default async function ListeningPage() {
+  const lessons = await getListening();
+  return (
+    <>
+      <h1 className="sr-only">Luyện nghe N5</h1>
+      <ListeningBrowser lessons={lessons} />
+    </>
+  );
 }

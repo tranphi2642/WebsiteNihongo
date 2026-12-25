@@ -194,9 +194,10 @@ small { color: var(--muted); }
 .counts > div { border: 1px solid var(--line); border-radius: 8px; padding: 8px; }
 @media (max-width: 760px) { .faces { grid-template-columns: 1fr; } }
 
-/* Bố cục 3 cột (danh sách, chi tiết, bài tập), dùng chung cho Kanji và Ngữ pháp */
-.kanji-layout, .grammar-layout { display: grid; grid-template-columns: var(--left, 320px) minmax(0, 1fr) var(--right, 300px); gap: 24px; align-items: start; }
-.grammar-layout { --left: 270px; --right: 330px; }
+/* Bố cục 3 cột (danh sách, chi tiết, bài tập), dùng chung cho Kanji, Ngữ pháp và Nghe */
+.kanji-layout, .study-layout { display: grid; grid-template-columns: var(--left, 320px) minmax(0, 1fr) var(--right, 300px); gap: 24px; align-items: start; }
+.study-layout { --left: 270px; --right: 330px; }
+.listening-layout { --left: 260px; --right: 340px; }
 .kanji-list { display: flex; flex-direction: column; gap: 12px; padding: 20px; }
 .kanji-list .search { margin: 0; }
 .chips { display: flex; gap: 8px; font-size: 13px; }
@@ -222,17 +223,17 @@ button:disabled { opacity: 0.5; cursor: default; }
 .quiz-body button.right { border: 2px solid var(--ok); opacity: 1; }
 .quiz-body button.wrong { border: 2px solid var(--accent); opacity: 1; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-@media (max-width: 1100px) { .kanji-layout, .grammar-layout { grid-template-columns: var(--left, 300px) minmax(0, 1fr); } .kanji-layout .side-panels, .grammar-layout .quiz { grid-column: 1 / -1; } }
-@media (max-width: 760px) { .kanji-layout, .grammar-layout { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 1100px) { .kanji-layout, .study-layout { grid-template-columns: var(--left, 300px) minmax(0, 1fr); } .kanji-layout .side-panels, .study-layout .quiz { grid-column: 1 / -1; } }
+@media (max-width: 760px) { .kanji-layout, .study-layout { grid-template-columns: minmax(0, 1fr); } }
 
-/* Ngữ pháp */
-.grammar-side, .grammar-list { display: grid; gap: 8px; align-content: start; }
-.grammar-side { padding: 20px; }
-.grammar-list button { text-align: left; font-size: 14px; }
-.grammar-list button.known { border-color: var(--ok); }
-.grammar-list button[aria-pressed="true"], .quiz-body button[aria-pressed="true"] { border: 2px solid var(--accent); font-weight: 600; }
-.grammar-detail { display: flex; flex-direction: column; gap: 16px; padding: 28px; }
-.grammar-detail p { margin: 0; }
+/* Ngữ pháp và Nghe */
+.lesson-side, .lesson-list { display: grid; gap: 8px; align-content: start; }
+.lesson-side { padding: 20px; }
+.lesson-list button { text-align: left; font-size: 14px; }
+.lesson-list button.known { border-color: var(--ok); }
+.lesson-list button[aria-pressed="true"], .quiz-body button[aria-pressed="true"] { border: 2px solid var(--accent); font-weight: 600; }
+.study-main { display: flex; flex-direction: column; gap: 16px; padding: 28px; }
+.study-main p { margin: 0; }
 .panel .grammar-pattern { font-size: 2rem; margin: 0; }
 .grammar-structure { display: grid; background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; }
 .grammar-examples { display: grid; gap: 8px; }
@@ -240,8 +241,8 @@ button:disabled { opacity: 0.5; cursor: default; }
 .grammar-ex { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; border: 1px solid var(--line); border-radius: 8px; padding: 10px 14px; }
 .grammar-ex span[lang="ja"] { font-size: 1.15rem; }
 .grammar-ex div small { display: block; }
-.grammar-detail .grammar-mistake { border: 1px solid var(--accent); border-radius: 8px; padding: 12px 16px; background: color-mix(in srgb, var(--accent) 10%, var(--card)); }
-.grammar-detail > .btn { align-self: flex-start; }
+.study-main .grammar-mistake { border: 1px solid var(--accent); border-radius: 8px; padding: 12px 16px; background: color-mix(in srgb, var(--accent) 10%, var(--card)); }
+.study-main > .btn { align-self: flex-start; }
 .quiz-head { display: flex; justify-content: space-between; align-items: center; }
 .quiz .quiz-question { font-size: 1.4rem; margin: 8px 0 0; }
 
@@ -273,3 +274,18 @@ button:disabled { opacity: 0.5; cursor: default; }
 .btn.outline { display: block; text-align: center; border: 2px solid var(--accent); color: var(--accent); font-weight: 600; margin-top: 16px; }
 .cta-sm { color: var(--muted); font-size: 13px; }
 @media (max-width: 900px) { .home-grid { flex-direction: column; } .home-side { width: 100%; } .skill-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .today { flex-direction: column; align-items: flex-start; } }
+
+/* Luyện nghe */
+.lesson-list button small { display: block; font-weight: 400; }
+.study-main h2.lesson-title { font-size: 1.5rem; margin: 0; }
+.player { display: grid; gap: 12px; border: 1px solid var(--line); border-radius: 8px; padding: 16px; }
+.player-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; font-size: 14px; }
+.player-row .meter { flex: 1; min-width: 120px; }
+.player-row label, .toggles label { display: flex; align-items: center; gap: 6px; }
+.toggles { display: flex; flex-wrap: wrap; gap: 16px; font-size: 14px; }
+.transcript { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.transcript button { width: 100%; display: flex; gap: 12px; text-align: left; }
+.transcript button[aria-current="true"] { border: 2px solid var(--accent); background: color-mix(in srgb, var(--accent) 10%, var(--card)); }
+.transcript span[lang="ja"] { display: block; font-size: 1.15rem; line-height: 2; }
+.transcript small { display: block; }
+.dictation textarea { font: inherit; font-size: 1.1rem; width: 100%; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--card); color: var(--fg); resize: vertical; }

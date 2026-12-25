@@ -22,5 +22,15 @@ export function useKnownIds(key: string) {
     try { localStorage.setItem(key, JSON.stringify(next)); } catch { /* bị chặn: dùng được, không lưu */ }
   }
 
-  return { known, isKnown, toggleKnown };
+  // Chỉ thêm, không bỏ (ví dụ: nghe hết một bài). Đọc từ localStorage để gọi được cả trong callback cũ.
+  function markKnown(id: string) {
+    const saved = readJson<string[]>(key, []);
+    if (saved.includes(id)) return;
+    const next = [...saved, id];
+    setKnown(next);
+    recordActivity();
+    try { localStorage.setItem(key, JSON.stringify(next)); } catch { /* bị chặn: dùng được, không lưu */ }
+  }
+
+  return { known, isKnown, toggleKnown, markKnown };
 }

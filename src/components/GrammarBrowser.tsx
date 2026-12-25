@@ -5,7 +5,7 @@ import type { Grammar } from "@/data/grammar";
 import { KEYS } from "@/lib/progress";
 import { useKnownIds } from "@/lib/useKnownIds";
 import SpeakButton from "./SpeakButton";
-import GrammarExercise from "./GrammarExercise";
+import ChoiceQuiz from "./ChoiceQuiz";
 
 export default function GrammarBrowser({ grammar }: { grammar: Grammar[] }) {
   const [selectedId, setSelectedId] = useState(grammar[0]?.id ?? "");
@@ -14,9 +14,9 @@ export default function GrammarBrowser({ grammar }: { grammar: Grammar[] }) {
   if (!current) return <p>Chưa có mẫu ngữ pháp.</p>;
 
   return (
-    <div className="grammar-layout">
-      <aside className="panel grammar-side">
-        <div className="grammar-list" role="group" aria-label="Danh sách mẫu ngữ pháp">
+    <div className="study-layout">
+      <aside className="panel lesson-side">
+        <div className="lesson-list" role="group" aria-label="Danh sách mẫu ngữ pháp">
           {grammar.map((g) => (
             <button
               key={g.id} type="button" lang="ja" aria-pressed={g.id === current.id}
@@ -27,7 +27,7 @@ export default function GrammarBrowser({ grammar }: { grammar: Grammar[] }) {
         <small>Đã học {grammar.filter((g) => isKnown(g.id)).length} / {grammar.length} mẫu</small>
       </aside>
 
-      <section className="panel grammar-detail" aria-label="Chi tiết mẫu ngữ pháp">
+      <section className="panel study-main" aria-label="Chi tiết mẫu ngữ pháp">
         <div>
           <h2 lang="ja" className="grammar-pattern">{current.pattern}</h2>
           <small>Nghĩa: {current.meaningVi}</small>
@@ -55,7 +55,7 @@ export default function GrammarBrowser({ grammar }: { grammar: Grammar[] }) {
         <small>Bản nháp, chưa được người biết tiếng Nhật duyệt.</small>
       </section>
 
-      <GrammarExercise key={current.id} exercises={current.exercises} />
+      <ChoiceQuiz key={current.id} title="Bài tập" instruction="Điền vào chỗ trống" questions={current.exercises} lang="ja" />
     </div>
   );
 }
