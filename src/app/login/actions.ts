@@ -3,7 +3,7 @@
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { sampleLoginEnabled } from "@/lib/auth";
-import { SESSION_COOKIE, SESSION_TTL_SECONDS, createSessionToken, getSessionSecret, safeNextPath } from "@/lib/session";
+import { HOME_PATH, SESSION_COOKIE, SESSION_TTL_SECONDS, createSessionToken, getSessionSecret, safeNextPath } from "@/lib/session";
 import { getUserById } from "@/lib/users";
 
 // Server action là endpoint POST ai cũng gọi được: kiểm tra lại mọi đầu vào ở đây, không tin form.
@@ -24,5 +24,5 @@ export async function signIn(formData: FormData): Promise<void> {
 
 export async function signOut(): Promise<void> {
   (await cookies()).delete(SESSION_COOKIE);
-  redirect("/");
+  redirect(HOME_PATH);
 }

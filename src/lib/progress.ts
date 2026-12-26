@@ -67,6 +67,34 @@ export function percent(done: number, total: number): number {
   return total > 0 ? Math.round((done / total) * 100) : 0;
 }
 
+export type LevelIds = { vocab: string[]; kanji: string[]; grammar: string[]; listening: string[] };
+export type Learned = { boxes: Boxes; kanji: string[]; grammar: string[]; listened: string[] };
+export type Skill = { key: keyof LevelIds; label: string; done: number; total: number; note: string };
+
+// Một công thức cho cả Trang chủ và Tiến độ để hai nơi không lệch số.
+export function levelSkills(ids: LevelIds, learned: Learned): Skill[] {
+  const count = (list: string[], of: string[]) => of.filter((id) => list.includes(id)).length;
+  return [
+    { key: "vocab", label: "Từ vựng", done: countMastered(ids.vocab, learned.boxes), total: ids.vocab.length, note: `thuộc khi đạt hộp ${MASTERED_BOX}` },
+    { key: "kanji", label: "Kanji", done: count(learned.kanji, ids.kanji), total: ids.kanji.length, note: "tự đánh dấu đã nhớ" },
+    { key: "grammar", label: "Ngữ pháp", done: count(learned.grammar, ids.grammar), total: ids.grammar.length, note: "tự đánh dấu đã nhớ" },
+    { key: "listening", label: "Nghe", done: count(learned.listened, ids.listening), total: ids.listening.length, note: "nghe hết bài" },
+  ];
+}
+
+export function overallPercent(skills: Skill[]): number {
+  return percent(skills.reduce((n, s) => n + s.done, 0), skills.reduce((n, s) => n + s.total, 0));
+}
+
+export function readLearned(): Learned {
+  return {
+    boxes: readJson<Boxes>(KEYS.boxes, {}),
+    kanji: readJson<string[]>(KEYS.kanjiKnown, []),
+    grammar: readJson<string[]>(KEYS.grammarKnown, []),
+    listened: readJson<string[]>(KEYS.listened, []),
+  };
+}
+
 // ---- Đọc/ghi localStorage: luôn bọc try/catch vì có thể bị chặn (chế độ riêng tư) ----
 export function readJson<T>(key: string, fallback: T): T {
   try {

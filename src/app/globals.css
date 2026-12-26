@@ -84,6 +84,16 @@ small { color: var(--muted); }
 /* Phân quyền */
 .usermenu { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
 .usermenu form { margin: 0; }
+.icon-btn { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; padding: 0; }
+.account-btn { min-height: 44px; display: inline-flex; align-items: center; gap: 4px; }
+.account-name { max-width: 160px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* Không đặt display ngoài :popover-open để bảng còn ẩn được. */
+.account-panel { position: fixed; inset: 60px 16px auto auto; width: 240px; margin: 0; padding: 12px; color: var(--fg); }
+.account-panel:popover-open { display: grid; gap: 4px; }
+.account-panel a { display: flex; align-items: center; min-height: 44px; padding: 0 8px; border-radius: 8px; color: var(--fg); text-decoration: none; }
+.account-panel a:hover { background: var(--bg); }
+.account-panel form button { width: 100%; }
+.account-head { padding: 4px 8px 8px; border-bottom: 1px solid var(--line); }
 .badge {
   display: inline-block; font-size: 0.75rem; padding: 2px 8px; border-radius: 999px;
   border: 1px solid var(--line); color: var(--muted);
@@ -340,9 +350,9 @@ button:disabled { opacity: 0.5; cursor: default; }
   body:has(.print-image) .print-image { display: block; max-width: 100%; max-height: 90vh; margin: 0 auto; }
 }
 
-/* Cấp chưa mở */
-.level-locked { max-width: 400px; margin: 48px auto; display: grid; justify-items: center; gap: 12px; text-align: center; padding: 32px; }
-.level-locked h1, .level-locked p { margin: 0; }
+/* Thẻ trạng thái (404, lỗi, không đủ quyền, cấp chưa mở) */
+.state-card { max-width: 400px; margin: 48px auto; display: grid; justify-items: center; gap: 12px; text-align: center; padding: 32px; }
+.state-card h1, .state-card p { margin: 0; }
 
 /* Nút và bảng chọn cấp độ. Không đặt display cho .level-panel để popover còn ẩn được. */
 .level-btn { min-height: 44px; font-weight: 700; color: var(--accent); border: 2px solid var(--accent); }

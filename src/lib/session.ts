@@ -1,4 +1,5 @@
 import { createHmac, timingSafeEqual } from "node:crypto";
+import { DEFAULT_LEVEL } from "./levels.ts";
 
 // Phiên đăng nhập là cookie ký HMAC chỉ chứa id người dùng và hạn dùng. Vai trò KHÔNG nằm trong cookie:
 // mỗi request tra lại từ nguồn người dùng, nên đổi vai trò hoặc khóa tài khoản có hiệu lực ngay.
@@ -8,6 +9,9 @@ export const SESSION_COOKIE = "session";
 export const SESSION_TTL_SECONDS = 7 * 24 * 60 * 60;
 
 export type SessionPayload = { uid: string; exp: number };
+
+// Trỏ thẳng trang chủ của cấp: đi qua "/" thì server action không đổi địa chỉ, menu mất mục đang chọn.
+export const HOME_PATH = `/${DEFAULT_LEVEL.id}`;
 
 const DEV_SECRET = "dev-only-secret-khong-dung-o-production-0123456789";
 
@@ -51,8 +55,8 @@ export function createSessionToken(uid: string, secret: string, nowSeconds = Mat
 
 // Chỉ nhận đường dẫn nội bộ cho tham số ?next=, chặn open redirect (//evil.com, /\evil.com, https://...).
 export function safeNextPath(next: unknown): string {
-  if (typeof next !== "string") return "/";
-  if (!next.startsWith("/") || next.startsWith("//") || next.includes("\\")) return "/";
-  if (/[\u0000-\u001f\u007f]/.test(next)) return "/";
+  if (typeof next !== "string") return HOME_PATH;
+  if (!next.startsWith("/") || next.startsWith("//") || next.includes("\\")) return HOME_PATH;
+  if (/[\u0000-\u001f\u007f]/.test(next)) return HOME_PATH;
   return next;
 }

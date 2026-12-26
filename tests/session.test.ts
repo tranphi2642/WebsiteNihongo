@@ -40,6 +40,6 @@ test("safeNextPath chỉ cho đường dẫn nội bộ", () => {
   assert.equal(safeNextPath("/admin"), "/admin");
   assert.equal(safeNextPath("/vocab?x=1"), "/vocab?x=1");
   for (const bad of ["//evil.com", "https://evil.com", "/\\evil.com", "evil", "", null, undefined, 5, "/a\nb"]) {
-    assert.equal(safeNextPath(bad), "/", String(bad));
+    assert.equal(safeNextPath(bad), "/n5", String(bad));
   }
 });

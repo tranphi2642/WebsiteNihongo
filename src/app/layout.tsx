@@ -2,10 +2,11 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import NavLinks from "@/components/NavLinks";
 import LevelLink from "@/components/LevelLink";
+import AccountMenu from "@/components/AccountMenu";
+import SearchLink from "@/components/SearchLink";
 import LevelSwitcher from "@/components/LevelSwitcher";
 import { getGrammar, getKanji, getListening, getVocab } from "@/lib/content";
 import { LEVELS } from "@/lib/levels";
-import { signOut } from "@/app/login/actions";
 import { getCurrentUser } from "@/lib/auth";
 import { ROLE_LABEL, can } from "@/lib/permissions";
 import "./globals.css";
@@ -49,20 +50,14 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           </div>
           <NavLinks links={links} />
           <div className="usermenu">
-            <LevelLink section="/progress" className="cta-sm">Tiến độ</LevelLink>
-            {extra.map((l) => <Link key={l.href} href={l.href} className="cta-sm">{l.label}</Link>)}
-            {user ? (
-              <>
-                <span>{user.displayName} <span className="badge">{ROLE_LABEL[user.role]}</span></span>
-                <form action={signOut}><button type="submit">Đăng xuất</button></form>
-              </>
-            ) : (
-              <Link href="/login" className="btn">Đăng nhập</Link>
-            )}
+            <SearchLink />
+            <AccountMenu name={user?.displayName ?? null} role={user ? ROLE_LABEL[user.role] : null} links={extra} />
+            {!user && <Link href="/login" className="btn">Đăng nhập</Link>}
           </div>
         </header>
         <main>{children}</main>
         <footer className="footer">Nội dung tự biên soạn. Không liên kết với kỳ thi JLPT.
+          {" "}<Link href="/legal">Riêng tư và điều khoản</Link>.
           {" "}Dữ liệu nét chữ: <a href="https://kanjivg.tagaini.net/">KanjiVG</a> (<a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>).</footer>
       </body>
     </html>

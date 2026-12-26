@@ -1,42 +1,28 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { MASTERED_BOX, type Boxes } from "@/lib/srs";
-import { KEYS, computeStreak, countMastered, lastDays, percent, readJson, type Activity } from "@/lib/progress";
+import { KEYS, computeStreak, lastDays, levelSkills, overallPercent, percent, readJson, readLearned, type Activity, type Learned, type LevelIds } from "@/lib/progress";
 
-type Props = { vocabIds: string[]; kanjiIds: string[] };
-
-export default function ProgressView({ vocabIds, kanjiIds }: Props) {
-  const [data, setData] = useState<{ boxes: Boxes; known: string[]; activity: Activity } | null>(null);
+export default function ProgressView({ ids }: { ids: LevelIds }) {
+  const [data, setData] = useState<{ learned: Learned; activity: Activity } | null>(null);
 
   // Đọc sau mount: localStorage chỉ có ở trình duyệt, tránh lỗi hydration.
   useEffect(() => {
-    setData({
-      boxes: readJson<Boxes>(KEYS.boxes, {}),
-      known: readJson<string[]>(KEYS.kanjiKnown, []),
-      activity: readJson<Activity>(KEYS.activity, {}),
-    });
+    setData({ learned: readLearned(), activity: readJson<Activity>(KEYS.activity, {}) });
   }, []);
 
   if (!data) return <p className="progress">Đang tải tiến độ…</p>;
 
   const today = new Date();
-  const vocabDone = countMastered(vocabIds, data.boxes);
-  const kanjiDone = data.known.filter((id) => kanjiIds.includes(id)).length;
-  const done = vocabDone + kanjiDone;
-  const total = vocabIds.length + kanjiIds.length;
+  const skills = levelSkills(ids, data.learned);
+  const done = skills.reduce((n, s) => n + s.done, 0);
   const days = lastDays(data.activity, today, 14);
   const streak = computeStreak(data.activity, today);
-
-  const skills = [
-    { label: "Từ vựng", done: vocabDone, total: vocabIds.length, note: `thuộc khi đạt hộp ${MASTERED_BOX}` },
-    { label: "Kanji", done: kanjiDone, total: kanjiIds.length, note: "tự đánh dấu đã nhớ" },
-  ];
 
   return (
     <>
       <div className="stat-grid">
-        <div className="panel"><small>Tiến độ (từ vựng + kanji)</small><div className="stat">{percent(done, total)}%</div></div>
+        <div className="panel"><small>Tiến độ chung</small><div className="stat">{overallPercent(skills)}%</div></div>
         <div className="panel"><small>Chuỗi ngày học</small><div className="stat">{streak} ngày</div></div>
         <div className="panel"><small>Đã thuộc</small><div className="stat">{done} mục</div></div>
       </div>
@@ -53,7 +39,7 @@ export default function ProgressView({ vocabIds, kanjiIds }: Props) {
             <small className="skill-note">{s.note}</small>
           </div>
         ))}
-        <small>Kana, ngữ pháp, nghe chưa có cách chấm nên chưa được tính.</small>
+        <small>Kana chưa có cách chấm nên chưa được tính.</small>
       </div>
 
       <h2 className="section-title">14 ngày gần nhất</h2>

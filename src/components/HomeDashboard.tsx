@@ -3,40 +3,44 @@
 import Link from "next/link";
 import { useLevel } from "@/lib/useLevel";
 import { useEffect, useState } from "react";
-import type { Boxes } from "@/lib/srs";
-import { KEYS, computeStreak, dayKey, percent, readJson, vocabSummary, type Activity } from "@/lib/progress";
+import { KEYS, computeStreak, dayKey, levelSkills, overallPercent, percent, readJson, readLearned, vocabSummary, type Activity, type LevelIds, type Learned } from "@/lib/progress";
 
-type Counts = { kana: number; vocab: number; kanji: number; grammar: number };
-type Props = { name: string | null; counts: Counts; vocabIds: string[]; kanjiIds: string[] };
+type Props = { name: string | null; kanaCount: number; ids: LevelIds };
+const EMPTY: Learned = { boxes: {}, kanji: [], grammar: [], listened: [] };
 
 // Số liệu lấy từ localStorage nên chỉ tính sau khi mount (tránh lỗi hydration); lần render đầu hiện 0.
-export default function HomeDashboard({ name, counts, vocabIds, kanjiIds }: Props) {
-  const [boxes, setBoxes] = useState<Boxes>({});
-  const [known, setKnown] = useState<string[]>([]);
+export default function HomeDashboard({ name, kanaCount, ids }: Props) {
+  const [learned, setLearned] = useState<Learned>(EMPTY);
   const [activity, setActivity] = useState<Activity>({});
+  const [maps, setMaps] = useState(0);
   const level = useLevel();
   const base = `/${level.id}`;
 
   useEffect(() => {
-    setBoxes(readJson<Boxes>(KEYS.boxes, {}));
-    setKnown(readJson<string[]>(KEYS.kanjiKnown, []));
+    setLearned(readLearned());
     setActivity(readJson<Activity>(KEYS.activity, {}));
+    const saved = readJson<unknown>(KEYS.mindmaps, []);
+    setMaps(Array.isArray(saved) ? saved.length : 0);
   }, []);
 
-  const v = vocabSummary(vocabIds, boxes);
-  const kanjiDone = known.filter((id) => kanjiIds.includes(id)).length;
-  const overall = percent(v.mastered + kanjiDone, vocabIds.length + kanjiIds.length);
+  const v = vocabSummary(ids.vocab, learned.boxes);
+  const byKey = levelSkills(ids, learned);
+  const overall = overallPercent(byKey);
   const today = new Date();
   const streak = computeStreak(activity, today);
   const todayCount = activity[dayKey(today)] ?? 0;
 
+  const card = (key: keyof LevelIds, unit: string) => {
+    const s = byKey.find((x) => x.key === key)!;
+    return { sub: `${s.done}/${s.total} ${unit}`, pct: percent(s.done, s.total) };
+  };
   const skills = [
-    { href: "/kana", icon: "あ", name: "Kana và phát âm", sub: `${counts.kana} ký tự`, pct: null },
-    { href: `${base}/vocab`, icon: "語", name: "Từ vựng", sub: `${v.mastered}/${counts.vocab} từ`, pct: percent(v.mastered, counts.vocab) },
-    { href: `${base}/kanji`, icon: "漢", name: "Kanji", sub: `${kanjiDone}/${counts.kanji} chữ`, pct: percent(kanjiDone, counts.kanji) },
-    { href: `${base}/grammar`, icon: "文", name: "Ngữ pháp", sub: `${counts.grammar} mẫu câu`, pct: null },
-    { href: `${base}/listening`, icon: "聴", name: "Luyện nghe", sub: "Sắp có", pct: null },
-    { href: `${base}/mindmap`, icon: "図", name: "Mindmap", sub: "Sắp có", pct: null },
+    { href: "/kana", icon: "あ", name: "Kana và phát âm", sub: `${kanaCount} ký tự`, pct: null },
+    { href: `${base}/vocab`, icon: "語", name: "Từ vựng", ...card("vocab", "từ") },
+    { href: `${base}/kanji`, icon: "漢", name: "Kanji", ...card("kanji", "chữ") },
+    { href: `${base}/grammar`, icon: "文", name: "Ngữ pháp", ...card("grammar", "mẫu câu") },
+    { href: `${base}/listening`, icon: "聴", name: "Luyện nghe", ...card("listening", "bài nghe") },
+    { href: `${base}/mindmap`, icon: "図", name: "Mindmap", sub: `${maps} sơ đồ của bạn`, pct: null },
   ];
 
   return (
@@ -63,7 +67,7 @@ export default function HomeDashboard({ name, counts, vocabIds, kanjiIds }: Prop
               </Link>
             ))}
           </div>
-          <p><small>Kana và ngữ pháp chưa có cách chấm tiến độ nên chưa hiện thanh.</small></p>
+          <p><small>Kana chưa có cách chấm tiến độ nên chưa hiện thanh.</small></p>
         </div>
       </section>
 
@@ -71,7 +75,7 @@ export default function HomeDashboard({ name, counts, vocabIds, kanjiIds }: Prop
         <div className="panel">
           <b>Tiến độ {level.name}</b>
           <div className="meter" style={{ marginTop: 12, height: 12 }}><i style={{ width: `${overall}%` }} /></div>
-          <div className="cta-sm" style={{ marginTop: 8 }}>{overall}% (từ vựng và kanji) · <Link href={`${base}/progress`}>Chi tiết</Link></div>
+          <div className="cta-sm" style={{ marginTop: 8 }}>{overall}% (từ vựng, kanji, ngữ pháp, nghe) · <Link href={`${base}/progress`}>Chi tiết</Link></div>
         </div>
         <div className="panel">
           <b>Chuỗi ngày học</b>
