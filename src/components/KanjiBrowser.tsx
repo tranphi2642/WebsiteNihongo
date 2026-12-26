@@ -9,12 +9,14 @@ import WritingPad from "./WritingPad";
 import KanjiQuiz from "./KanjiQuiz";
 import type { Vocab } from "@/data/vocab";
 import { KEYS } from "@/lib/progress";
+import { pickId } from "@/lib/pick";
+import Link from "next/link";
 import { useLevel } from "@/lib/useLevel";
 import { useKnownIds } from "@/lib/useKnownIds";
 
-export default function KanjiBrowser({ kanji, vocab }: { kanji: Kanji[]; vocab: Vocab[] }) {
+export default function KanjiBrowser({ kanji, vocab, item }: { kanji: Kanji[]; vocab: Vocab[]; item?: string }) {
   const [query, setQuery] = useState("");
-  const [selectedId, setSelectedId] = useState(kanji[0]?.id ?? "");
+  const [selectedId, setSelectedId] = useState(() => pickId(kanji, item, (k) => k.char));
   const { known, isKnown, toggleKnown } = useKnownIds(KEYS.kanjiKnown);
   const [onlyUnknown, setOnlyUnknown] = useState(false);
   const [animate, setAnimate] = useState(false);
@@ -76,9 +78,8 @@ export default function KanjiBrowser({ kanji, vocab }: { kanji: Kanji[]; vocab: 
               <button type="button" className="btn" aria-pressed={animate} onClick={() => setAnimate(!animate)}>
                 {animate ? "Ẩn hoạt họa nét" : "Xem hoạt họa nét"}
               </button>
-              {["Thêm vào thẻ ôn tập", "Thêm vào mindmap"].map((label) => (
-                <button key={label} type="button" className="btn" disabled title="Sắp có">{label}</button>
-              ))}
+              <button type="button" className="btn" disabled title="Sắp có">Thêm vào thẻ ôn tập</button>
+              <Link className="btn" href={`/${level.id}/mindmap?add=${encodeURIComponent(current.char)}`}>Thêm vào mindmap</Link>
             </div>
             <div className="kanji-words">
               <h2>Từ chứa kanji này</h2>

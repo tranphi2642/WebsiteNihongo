@@ -3,12 +3,13 @@
 import { useState } from "react";
 import type { Grammar } from "@/data/grammar";
 import { KEYS } from "@/lib/progress";
+import { pickId } from "@/lib/pick";
 import { useKnownIds } from "@/lib/useKnownIds";
 import SpeakButton from "./SpeakButton";
 import ChoiceQuiz from "./ChoiceQuiz";
 
-export default function GrammarBrowser({ grammar }: { grammar: Grammar[] }) {
-  const [selectedId, setSelectedId] = useState(grammar[0]?.id ?? "");
+export default function GrammarBrowser({ grammar, item }: { grammar: Grammar[]; item?: string }) {
+  const [selectedId, setSelectedId] = useState(() => pickId(grammar, item, (g) => g.pattern));
   const { isKnown, toggleKnown } = useKnownIds(KEYS.grammarKnown);
   const current = grammar.find((g) => g.id === selectedId) ?? grammar[0];
   if (!current) return <p>Chưa có mẫu ngữ pháp.</p>;

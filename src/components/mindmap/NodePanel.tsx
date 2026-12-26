@@ -36,7 +36,7 @@ export default function NodePanel({ data, labelRef, onEdit, onEditEnd, onDelete 
             onClick={() => { onEdit("color", color); onEditEnd(); }} />
         ))}
       </div>
-      {page && <Link className="btn" href={`/${level.id}/${page[0]}`}>{page[1]}</Link>}
+      {page && <Link className="btn" href={`/${level.id}/${page[0]}?item=${encodeURIComponent(data.label)}`}>{page[1]}</Link>}
       <button type="button" className="btn" onClick={onDelete}>Xóa nút</button>
     </>
   );

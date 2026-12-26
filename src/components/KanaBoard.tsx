@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import type { KanaItem, KanaScript } from "@/data/kana";
 import { buildRows } from "@/lib/kana-grid";
 import StrokeAnimation from "./StrokeAnimation";
@@ -10,10 +11,10 @@ import WritingPad from "./WritingPad";
 
 const SCRIPT_LABEL: Record<KanaScript, string> = { hiragana: "Hiragana", katakana: "Katakana" };
 
-export default function KanaBoard({ kana }: { kana: KanaItem[] }) {
-  const [script, setScript] = useState<KanaScript>("hiragana");
+export default function KanaBoard({ kana, initialScript, initialRomaji = "a" }: { kana: KanaItem[]; initialScript: KanaScript; initialRomaji?: string }) {
+  const [script, setScript] = useState<KanaScript>(initialScript);
   // Lưu romaji thay vì ký tự: đổi Hiragana/Katakana vẫn đứng ở cùng một âm.
-  const [romaji, setRomaji] = useState("a");
+  const [romaji, setRomaji] = useState(initialRomaji);
 
   const rows = buildRows(kana, script);
   const row = rows.find((r) => r.some((k) => k?.romaji === romaji)) ?? rows[0];
@@ -64,6 +65,7 @@ export default function KanaBoard({ kana }: { kana: KanaItem[] }) {
           <div className="stroke-box">
             <StrokeAnimation key={current.char} char={current.char} />
           </div>
+          <Link className="btn" href={`/kana/quiz?script=${script}&item=${current.romaji}`}>Kiểm tra nhanh hàng này</Link>
           <WritingPad key={current.char} label={`Ô viết thử chữ ${current.char}`} />
           <h2 className="detail-section">Luyện phát âm</h2>
           <VoiceRecorder key={`rec-${current.char}`} text={current.char} />

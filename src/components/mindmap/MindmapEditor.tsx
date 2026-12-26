@@ -9,18 +9,22 @@ import {
 } from "@/lib/mindmap";
 import { KEYS, readJson } from "@/lib/progress";
 import AddPanel, { type Choices } from "./AddPanel";
+import Link from "next/link";
+import { useLevel } from "@/lib/useLevel";
 import NodePanel from "./NodePanel";
 import MindCard from "./MindCard";
 import { renderPng } from "./exportImage";
 
 const NODE_TYPES = { card: MindCard };
-type Props = { choices: Choices; templates: MindDoc[] };
+// Yêu cầu từ URL: mở sơ đồ đã lưu, dùng mẫu, sơ đồ trống, hoặc thêm một chữ kanji.
+export type OpenRequest = { map?: string; template?: string; new?: string; add?: string };
+type Props = { choices: Choices; templates: MindDoc[]; request: OpenRequest };
 
 function write(key: string, value: unknown): boolean {
   try { localStorage.setItem(key, JSON.stringify(value)); return true; } catch { return false; }
 }
 
-function Editor({ choices, templates }: Props) {
+function Editor({ choices, templates, request }: Props) {
   const flow = useReactFlow<MindNode, MindEdge>();
   const [ready, setReady] = useState(false);
   const [saved, setSaved] = useState<MindDoc[]>([]);
@@ -32,15 +36,40 @@ function Editor({ choices, templates }: Props) {
   const editing = useRef(""); // ô đang sửa: cả một lượt gõ chỉ tạo một bước hoàn tác
   const canvas = useRef<HTMLDivElement>(null);
   const labelInput = useRef<HTMLInputElement>(null);
+  const level = useLevel();
+  const loaded = useRef(false);
 
   // Đọc sau mount. Bản nháp giữ lại thay đổi chưa lưu khi người học chuyển sang trang khác.
   useEffect(() => {
+    if (loaded.current) return; // StrictMode chạy effect hai lần; không được hỏi và thêm nút hai lần
+    loaded.current = true;
     const list = readJson<unknown>(KEYS.mindmaps, []);
-    setSaved(Array.isArray(list) ? list.filter(isMindDoc) : []);
+    const maps = Array.isArray(list) ? list.filter(isMindDoc) : [];
+    setSaved(maps);
     const draft = readJson<{ doc?: unknown; dirty?: boolean }>(KEYS.mindmapDraft, {});
-    if (isMindDoc(draft.doc)) { setDoc(draft.doc); setDirty(!!draft.dirty); }
+    let next = isMindDoc(draft.doc) ? draft.doc : emptyDoc();
+    let changed = !!draft.dirty;
+
+    const template = templates.find((t) => t.title === request.template);
+    const target = maps.find((m) => m.id === request.map)
+      ?? (template ? { ...template, id: emptyDoc().id } : request.new ? emptyDoc() : undefined);
+    // Đang có thay đổi chưa lưu thì hỏi trước khi thay bằng sơ đồ khác.
+    if (target && target.id !== next.id && (!changed || window.confirm("Sơ đồ hiện tại chưa lưu. Bỏ các thay đổi?"))) {
+      next = target;
+      changed = !!template;
+    }
+    const added = choices.kanji.find((d) => d.label === request.add);
+    if (added) {
+      const n = next.nodes.length;
+      next = { ...next, nodes: [...next.nodes, makeNode({ ...added }, { x: n * 24, y: n * 24 })] };
+      changed = true;
+    }
+    setDoc(next);
+    setDirty(changed);
     setReady(true);
-  }, []);
+    // Bỏ tham số để tải lại trang không lặp lại thao tác.
+    if (Object.keys(request).length) window.history.replaceState(null, "", window.location.pathname);
+  }, [choices, templates, request]);
   useEffect(() => { if (ready) write(KEYS.mindmapDraft, { doc: toSaved(doc), dirty }); }, [ready, doc, dirty]);
 
   const selected = doc.nodes.filter((n) => n.selected);
@@ -191,6 +220,7 @@ function Editor({ choices, templates }: Props) {
               {saved.map((m) => <option key={m.id} value={m.id}>{m.title}</option>)}
             </select>
             <button type="button" onClick={() => open(emptyDoc())}>Sơ đồ mới</button>
+            <Link className="btn" href={`/${level.id}/mindmap/list`}>Danh sách</Link>
             <button type="button" onClick={removeMap} disabled={!isSaved}>Xóa sơ đồ</button>
           </div>
           <div

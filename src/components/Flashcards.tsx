@@ -7,6 +7,8 @@ import { useLevel } from "@/lib/useLevel";
 import { KEYS, percent, readJson, recordActivity, vocabSummary } from "@/lib/progress";
 import { speak } from "@/lib/speech";
 import SpeakButton from "./SpeakButton";
+import ReviewSummary from "./ReviewSummary";
+import { addRating, newSession } from "@/lib/review-session";
 
 const RATINGS: [Rating, string][] = [[1, "Quên"], [2, "Khó"], [3, "Tốt"], [4, "Dễ"]];
 
@@ -19,12 +21,13 @@ const PREF_LABELS: [keyof Prefs, string][] = [
   ["reverse", "Học theo chiều Việt sang Nhật"],
 ];
 
-export default function Flashcards({ vocab }: { vocab: Vocab[] }) {
+export default function Flashcards({ vocab, item }: { vocab: Vocab[]; item?: string }) {
   const [boxes, setBoxes] = useState<Boxes>({});
   const [queue, setQueue] = useState<string[]>([]);
   const [flipped, setFlipped] = useState(false);
   const [ready, setReady] = useState(false);
   const level = useLevel();
+  const [session, setSession] = useState(() => newSession());
   const [prefs, setPrefs] = useState<Prefs>(DEFAULT_PREFS);
 
   // Đọc localStorage sau khi mount để HTML từ server và lần render đầu của client khớp nhau (tránh lỗi hydration).
@@ -32,9 +35,12 @@ export default function Flashcards({ vocab }: { vocab: Vocab[] }) {
     const saved = readJson<Boxes>(KEYS.boxes, {});
     setBoxes(saved);
     setPrefs({ ...DEFAULT_PREFS, ...readJson<Partial<Prefs>>(KEYS.vocabPrefs, {}) });
-    setQueue(buildQueue(vocab.map((v) => v.id), saved));
+    const due = buildQueue(vocab.map((v) => v.id), saved);
+    // Mở từ tìm kiếm hoặc mindmap: đưa đúng thẻ đó lên đầu, kể cả khi đã thuộc.
+    const wanted = vocab.find((v) => v.id === item || v.lemma === item)?.id;
+    setQueue(wanted ? [wanted, ...due.filter((id) => id !== wanted)] : due);
     setReady(true);
-  }, [vocab]);
+  }, [vocab, item]);
 
   const byId = new Map(vocab.map((v) => [v.id, v]));
   const current = queue[0] ? byId.get(queue[0]) : undefined;
@@ -52,6 +58,8 @@ export default function Flashcards({ vocab }: { vocab: Vocab[] }) {
 
   function rate(rating: Rating) {
     const next = review(queue, boxes, rating);
+    const id = queue[0];
+    if (id) setSession((s) => addRating(s, id, rating, boxes[id] === undefined));
     setQueue(next.queue);
     setBoxes(next.boxes);
     setFlipped(false);
@@ -69,6 +77,7 @@ export default function Flashcards({ vocab }: { vocab: Vocab[] }) {
     setBoxes(next);
     setQueue(vocab.map((v) => v.id));
     setFlipped(false);
+    setSession(newSession());
     try {
       localStorage.setItem(KEYS.boxes, JSON.stringify(next));
     } catch {
@@ -109,6 +118,11 @@ export default function Flashcards({ vocab }: { vocab: Vocab[] }) {
   if (!ready) return <p className="progress">Đang tải thẻ…</p>;
 
   const stats = vocabSummary(vocab.map((v) => v.id), boxes);
+
+  // Hết hàng đợi sau khi có chấm thẻ thì hiện tổng kết phiên; mở trang khi đã thuộc hết thì giữ màn cũ.
+  if (!current && session.learned.length + session.reviewed.length > 0) {
+    return <ReviewSummary session={session} vocab={vocab} onRetry={(ids) => { setSession(newSession()); setQueue(ids); }} />;
+  }
 
   const word = current && (
     <span className="lemma" lang="ja">

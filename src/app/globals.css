@@ -365,3 +365,28 @@ a.level-card:hover { border-color: var(--accent); }
 .level-card[aria-current] { border: 2px solid var(--accent); background: color-mix(in srgb, var(--accent) 12%, var(--card)); }
 .level-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 1.5rem; }
 .level-sum { border-top: 1px solid var(--line); padding-top: 8px; font-size: 13px; }
+
+/* Tổng kết phiên ôn và trang pháp lý: một cột đọc */
+.summary, .legal { max-width: 720px; margin: 0 auto; display: grid; gap: 16px; }
+.summary .lead, .summary h1, .legal h1 { margin: 0; }
+.counts.counts-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.legal p { margin: 4px 0 12px; }
+.chip { color: var(--fg); background: var(--card); text-decoration: none; }
+
+/* Kiểm tra nhanh kana */
+.kana-split .quiz .quiz-question { font-size: 4rem; font-weight: 700; text-align: center; }
+.kana-sample { font-size: 5rem; font-weight: 700; line-height: 1.2; text-align: center; }
+
+/* Danh sách mindmap */
+.map-card { display: grid; gap: 8px; align-content: start; }
+.map-card .chips { flex-wrap: wrap; }
+.map-thumb { width: 100%; height: 120px; border: 1px solid var(--line); border-radius: 8px; fill: var(--card); stroke: var(--muted); stroke-width: 3; }
+
+/* Tìm kiếm */
+.search-layout { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 24px; align-items: start; }
+.search-layout .search { margin: 0; }
+.results { list-style: none; margin: 0 0 12px; padding: 0; display: grid; gap: 8px; }
+.results li { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.results li > div { flex: 1; min-width: 200px; }
+.results b { font-size: 1.25rem; }
+@media (max-width: 760px) { .search-layout { grid-template-columns: minmax(0, 1fr); } }

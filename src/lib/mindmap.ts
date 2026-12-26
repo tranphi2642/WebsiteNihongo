@@ -66,3 +66,14 @@ export function toSaved({ id, title, nodes, edges }: MindDoc): MindDoc {
     edges: edges.map((e) => makeEdge(e.source, e.target)),
   };
 }
+
+// Loại hiển thị của sơ đồ: loại nút xuất hiện nhiều nhất (không tính nút gốc và ghi chú).
+export function mainKind(doc: MindDoc): NodeKind {
+  const count = new Map<NodeKind, number>();
+  for (const n of doc.nodes) if (n.data.kind !== "root" && n.data.kind !== "note") count.set(n.data.kind, (count.get(n.data.kind) ?? 0) + 1);
+  return [...count].sort((a, b) => b[1] - a[1])[0]?.[0] ?? "note";
+}
+
+export function duplicateDoc(doc: MindDoc): MindDoc {
+  return { ...toSaved(doc), id: newId(), title: `${doc.title} (bản sao)` };
+}
