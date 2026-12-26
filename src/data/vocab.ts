@@ -9,6 +9,7 @@ export type Vocab = {
   meaningVi: string;
   exampleJa: string;
   exampleVi: string;
+  level: string;
 };
 
 export const VOCAB: Vocab[] = RAW;
