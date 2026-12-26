@@ -339,3 +339,7 @@ button:disabled { opacity: 0.5; cursor: default; }
   body:has(.print-image) :is(.topbar, .footer, .mind-layout) { display: none; }
   body:has(.print-image) .print-image { display: block; max-width: 100%; max-height: 90vh; margin: 0 auto; }
 }
+
+/* Cấp chưa mở */
+.level-locked { max-width: 400px; margin: 48px auto; display: grid; justify-items: center; gap: 12px; text-align: center; padding: 32px; }
+.level-locked h1, .level-locked p { margin: 0; }

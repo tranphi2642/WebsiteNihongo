@@ -27,6 +27,14 @@ const securityHeaders = [
 const nextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
+  // Đường dẫn học nay nằm dưới cấp độ. Chuyển hướng tạm thời (307): khi nhớ cấp bằng cookie sẽ đổi đích.
+  async redirects() {
+    const sections = ["vocab", "kanji", "grammar", "listening", "mindmap", "mock-test", "progress"];
+    return [
+      { source: "/", destination: "/n5", permanent: false },
+      ...sections.map((s) => ({ source: `/${s}`, destination: `/n5/${s}`, permanent: false })),
+    ];
+  },
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];
   },

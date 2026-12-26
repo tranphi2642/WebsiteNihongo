@@ -1,10 +1,12 @@
+import { LEVELS } from "@/lib/levels";
 import { requirePermission } from "@/lib/auth";
 import { can } from "@/lib/permissions";
 import { getVocab } from "@/lib/content";
 
 export default async function EditorPage() {
   const user = await requirePermission("content.write", "/editor");
-  const vocab = await getVocab();
+  // Người biên tập cần thấy từ của mọi cấp, không theo cấp đang học.
+  const vocab = (await Promise.all(LEVELS.map((l) => getVocab(l.name)))).flat();
   return (
     <>
       <h1>Biên tập và duyệt nội dung</h1>

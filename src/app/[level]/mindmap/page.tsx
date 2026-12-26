@@ -1,9 +1,11 @@
+import { requireLevel, type LevelParams } from "@/lib/level-route";
 import { getGrammar, getKanji, getMindmapTemplates, getVocab } from "@/lib/content";
 import { makeData } from "@/lib/mindmap";
 import MindmapEditor from "@/components/mindmap/MindmapEditor";
 
-export default async function MindmapPage() {
-  const [vocab, kanji, grammar, templates] = await Promise.all([getVocab(), getKanji(), getGrammar(), getMindmapTemplates()]);
+export default async function MindmapPage({ params }: LevelParams) {
+  const level = await requireLevel(params);
+  const [vocab, kanji, grammar, templates] = await Promise.all([getVocab(level.name), getKanji(level.name), getGrammar(level.name), getMindmapTemplates(level.name)]);
   const choices = {
     vocab: vocab.map((v) => makeData("vocab", v.lemma, v.reading, v.meaningVi)),
     kanji: kanji.map((k) => makeData("kanji", k.char, k.hanViet, k.meaningVi)),
@@ -11,8 +13,8 @@ export default async function MindmapPage() {
   };
   return (
     <>
-      <h1 className="sr-only">Mindmap N5</h1>
-      <MindmapEditor choices={choices} templates={templates} />
+      <h1 className="sr-only">Mindmap {level.name}</h1>
+      <MindmapEditor key={level.id} choices={choices} templates={templates} />
     </>
   );
 }
