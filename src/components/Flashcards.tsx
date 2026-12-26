@@ -2,7 +2,8 @@
 
 import { useEffect, useState } from "react";
 import type { Vocab } from "@/data/vocab";
-import { buildQueue, ratingHint, review, type Boxes, type Rating } from "@/lib/srs";
+import { buildQueue, ratingHint, review, type Boxes, type Rating, withoutIds } from "@/lib/srs";
+import { useLevel } from "@/lib/useLevel";
 import { KEYS, percent, readJson, recordActivity, vocabSummary } from "@/lib/progress";
 import { speak } from "@/lib/speech";
 import SpeakButton from "./SpeakButton";
@@ -23,6 +24,7 @@ export default function Flashcards({ vocab }: { vocab: Vocab[] }) {
   const [queue, setQueue] = useState<string[]>([]);
   const [flipped, setFlipped] = useState(false);
   const [ready, setReady] = useState(false);
+  const level = useLevel();
   const [prefs, setPrefs] = useState<Prefs>(DEFAULT_PREFS);
 
   // Đọc localStorage sau khi mount để HTML từ server và lần render đầu của client khớp nhau (tránh lỗi hydration).
@@ -61,12 +63,14 @@ export default function Flashcards({ vocab }: { vocab: Vocab[] }) {
     }
   }
 
+  // Chỉ xoá tiến độ của bộ thẻ đang học; hộp của các cấp khác nằm chung khoá nên phải giữ lại.
   function restart() {
-    setBoxes({});
+    const next = withoutIds(boxes, vocab.map((v) => v.id));
+    setBoxes(next);
     setQueue(vocab.map((v) => v.id));
     setFlipped(false);
     try {
-      localStorage.removeItem(KEYS.boxes);
+      localStorage.setItem(KEYS.boxes, JSON.stringify(next));
     } catch {
       /* bỏ qua */
     }
@@ -116,7 +120,7 @@ export default function Flashcards({ vocab }: { vocab: Vocab[] }) {
     <div className="split vocab-split">
       <div>
         <div className="deck-head">
-          <h1>Từ vựng N5 › <b>Tất cả từ</b></h1>
+          <h1>Từ vựng {level.name} › <b>Tất cả từ</b></h1>
           <span>Đã thuộc {stats.mastered}/{vocab.length} · còn {queue.length} thẻ</span>
           <div className="meter" aria-hidden="true"><i style={{ width: `${percent(stats.mastered, vocab.length)}%` }} /></div>
         </div>
@@ -181,7 +185,7 @@ export default function Flashcards({ vocab }: { vocab: Vocab[] }) {
           <h2>Bộ thẻ</h2>
           {/* Dữ liệu chưa chia bài nên mới có một bộ. */}
           <select aria-label="Bộ thẻ" disabled>
-            <option>Tất cả từ N5 ({vocab.length})</option>
+            <option>Tất cả từ {level.name} ({vocab.length})</option>
           </select>
           {PREF_LABELS.map(([key, label]) => (
             <label key={key}>

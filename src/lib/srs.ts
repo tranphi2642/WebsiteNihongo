@@ -49,3 +49,9 @@ export function review(queue: string[], boxes: Boxes, rating: Rating): { queue: 
   if (position !== null) nextQueue.splice(position, 0, head);
   return { queue: nextQueue, boxes: { ...boxes, [head]: newBox } };
 }
+
+// Bỏ tiến độ của một nhóm thẻ, giữ nguyên các thẻ khác.
+export function withoutIds(boxes: Boxes, ids: string[]): Boxes {
+  const drop = new Set(ids);
+  return Object.fromEntries(Object.entries(boxes).filter(([id]) => !drop.has(id)));
+}

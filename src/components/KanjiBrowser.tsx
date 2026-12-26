@@ -9,6 +9,7 @@ import WritingPad from "./WritingPad";
 import KanjiQuiz from "./KanjiQuiz";
 import type { Vocab } from "@/data/vocab";
 import { KEYS } from "@/lib/progress";
+import { useLevel } from "@/lib/useLevel";
 import { useKnownIds } from "@/lib/useKnownIds";
 
 export default function KanjiBrowser({ kanji, vocab }: { kanji: Kanji[]; vocab: Vocab[] }) {
@@ -17,6 +18,7 @@ export default function KanjiBrowser({ kanji, vocab }: { kanji: Kanji[]; vocab: 
   const { known, isKnown, toggleKnown } = useKnownIds(KEYS.kanjiKnown);
   const [onlyUnknown, setOnlyUnknown] = useState(false);
   const [animate, setAnimate] = useState(false);
+  const level = useLevel();
 
   const current = kanji.find((k) => k.id === selectedId) ?? kanji[0];
   const shown = filterKanji(kanji, query).filter((k) => !onlyUnknown || !isKnown(k.id));
@@ -31,7 +33,7 @@ export default function KanjiBrowser({ kanji, vocab }: { kanji: Kanji[]; vocab: 
           placeholder="Tìm kanji, Hán Việt, nghĩa"
         />
         <div className="chips">
-          <span className="chip on">N5</span>
+          <span className="chip on">{level.name}</span>
           <button type="button" className="chip" aria-pressed={onlyUnknown} onClick={() => setOnlyUnknown(!onlyUnknown)}>
             Chưa thuộc
           </button>
@@ -92,7 +94,7 @@ export default function KanjiBrowser({ kanji, vocab }: { kanji: Kanji[]; vocab: 
                 </ul>
               )}
             </div>
-            <small>Bản nháp, chưa được duyệt. Danh sách kanji N5 không chính thức (JLPT không công bố từ 2010).</small>
+            <small>Bản nháp, chưa được duyệt. Danh sách kanji {level.name} không chính thức (JLPT không công bố từ 2010).</small>
           </section>
 
           <aside className="side-panels">

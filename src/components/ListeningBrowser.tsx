@@ -3,10 +3,12 @@
 import { useState } from "react";
 import type { Listening } from "@/data/listening";
 import { KEYS } from "@/lib/progress";
+import { useLevel } from "@/lib/useLevel";
 import { useKnownIds } from "@/lib/useKnownIds";
 import ListeningLesson from "./ListeningLesson";
 
 export default function ListeningBrowser({ lessons }: { lessons: Listening[] }) {
+  const level = useLevel();
   const [selectedId, setSelectedId] = useState(lessons[0]?.id ?? "");
   const { isKnown, markKnown } = useKnownIds(KEYS.listened);
   const current = lessons.find((l) => l.id === selectedId) ?? lessons[0];
@@ -15,7 +17,7 @@ export default function ListeningBrowser({ lessons }: { lessons: Listening[] }) 
   return (
     <div className="study-layout listening-layout">
       <aside className="panel lesson-side">
-        <b>Bài nghe N5</b>
+        <b>Bài nghe {level.name}</b>
         <div className="lesson-list" role="group" aria-label="Danh sách bài nghe">
           {lessons.map((l, i) => (
             <button key={l.id} type="button" aria-pressed={l.id === current.id} className={isKnown(l.id) ? "known" : ""} onClick={() => setSelectedId(l.id)}>

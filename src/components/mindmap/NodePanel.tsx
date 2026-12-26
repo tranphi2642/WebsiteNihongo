@@ -1,11 +1,12 @@
 import Link from "next/link";
 import type { RefObject } from "react";
+import { useLevel } from "@/lib/useLevel";
 import { KIND_LABEL, type MindData, type NodeColor, type NodeKind } from "@/lib/mindmap";
 
 const COLORS: [NodeColor, string][] = [["white", "Trắng"], ["gray", "Xám"], ["pink", "Hồng"], ["red", "Đỏ"]];
 const FIELDS: [keyof MindData, string][] = [["label", "Nội dung"], ["sub", "Cách đọc"], ["meaning", "Nghĩa"], ["note", "Ghi chú"]];
 const PAGES: Partial<Record<NodeKind, [string, string]>> = {
-  vocab: ["/vocab", "Mở trang Từ vựng"], kanji: ["/kanji", "Mở trang Kanji"], grammar: ["/grammar", "Mở trang Ngữ pháp"],
+  vocab: ["vocab", "Mở trang Từ vựng"], kanji: ["kanji", "Mở trang Kanji"], grammar: ["grammar", "Mở trang Ngữ pháp"],
 };
 
 type Props = {
@@ -18,6 +19,7 @@ type Props = {
 
 export default function NodePanel({ data, labelRef, onEdit, onEditEnd, onDelete }: Props) {
   const page = PAGES[data.kind];
+  const level = useLevel();
   return (
     <>
       <small>Loại: {KIND_LABEL[data.kind]}</small>
@@ -34,7 +36,7 @@ export default function NodePanel({ data, labelRef, onEdit, onEditEnd, onDelete 
             onClick={() => { onEdit("color", color); onEditEnd(); }} />
         ))}
       </div>
-      {page && <Link className="btn" href={page[0]}>{page[1]}</Link>}
+      {page && <Link className="btn" href={`/${level.id}/${page[0]}`}>{page[1]}</Link>}
       <button type="button" className="btn" onClick={onDelete}>Xóa nút</button>
     </>
   );

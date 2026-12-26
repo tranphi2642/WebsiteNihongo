@@ -53,3 +53,9 @@ test("ratingHint: khớp vị trí chèn lại của review", () => {
   assert.equal(ratingHint(3, 11, 2), "xong lượt này");
   assert.equal(ratingHint(1, 1, 0), "gặp lại ngay");
 });
+
+import { withoutIds } from "../src/lib/srs.ts";
+
+test("withoutIds: chỉ xoá tiến độ của nhóm thẻ được chọn", () => {
+  assert.deepEqual(withoutIds({ "n5-001": 3, "n4-001": 2 }, ["n5-001"]), { "n4-001": 2 });
+});
