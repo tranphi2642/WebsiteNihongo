@@ -32,7 +32,7 @@ body {
   background: var(--card); border-bottom: 1px solid var(--line);
 }
 .brand { font-weight: 700; font-size: 18px; white-space: nowrap; color: var(--fg); text-decoration: none; }
-.brand span { color: var(--accent); }
+.brand-group { display: flex; align-items: center; gap: 8px; white-space: nowrap; }
 .topbar nav { flex: 1; display: flex; align-items: stretch; gap: 20px; font-size: 14px; min-height: 56px; overflow-x: auto; }
 .topbar nav a { display: flex; align-items: center; white-space: nowrap; color: var(--muted); text-decoration: none; border-bottom: 3px solid transparent; }
 .topbar nav a:hover { color: var(--fg); }
@@ -343,3 +343,15 @@ button:disabled { opacity: 0.5; cursor: default; }
 /* Cấp chưa mở */
 .level-locked { max-width: 400px; margin: 48px auto; display: grid; justify-items: center; gap: 12px; text-align: center; padding: 32px; }
 .level-locked h1, .level-locked p { margin: 0; }
+
+/* Nút và bảng chọn cấp độ. Không đặt display cho .level-panel để popover còn ẩn được. */
+.level-btn { min-height: 44px; font-weight: 700; color: var(--accent); border: 2px solid var(--accent); }
+.level-panel { position: fixed; top: 64px; bottom: auto; left: 0; right: 0; margin: 0 auto; width: min(1136px, calc(100vw - 32px)); max-height: calc(100vh - 80px); overflow: auto; color: var(--fg); padding: 24px; }
+.level-panel::backdrop { background: rgb(17 24 39 / 0.45); }
+.level-panel h2 { font-size: 1.25rem; }
+.level-grid { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); }
+.level-card { display: flex; flex-direction: column; gap: 8px; text-align: left; padding: 14px; border: 1px solid var(--line); border-radius: 8px; background: var(--card); color: var(--fg); text-decoration: none; }
+a.level-card:hover { border-color: var(--accent); }
+.level-card[aria-current] { border: 2px solid var(--accent); background: color-mix(in srgb, var(--accent) 12%, var(--card)); }
+.level-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 1.5rem; }
+.level-sum { border-top: 1px solid var(--line); padding-top: 8px; font-size: 13px; }
