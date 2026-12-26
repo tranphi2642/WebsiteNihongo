@@ -346,7 +346,7 @@ button:disabled { opacity: 0.5; cursor: default; }
 
 /* Nút và bảng chọn cấp độ. Không đặt display cho .level-panel để popover còn ẩn được. */
 .level-btn { min-height: 44px; font-weight: 700; color: var(--accent); border: 2px solid var(--accent); }
-.level-panel { position: fixed; top: 64px; bottom: auto; left: 0; right: 0; margin: 0 auto; width: min(1136px, calc(100vw - 32px)); max-height: calc(100vh - 80px); overflow: auto; color: var(--fg); padding: 24px; }
+.level-panel { white-space: normal; position: fixed; top: 64px; bottom: auto; left: 0; right: 0; margin: 0 auto; width: min(1136px, calc(100vw - 32px)); max-height: calc(100vh - 80px); overflow: auto; color: var(--fg); padding: 24px; }
 .level-panel::backdrop { background: rgb(17 24 39 / 0.45); }
 .level-panel h2 { font-size: 1.25rem; }
 .level-grid { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); }
