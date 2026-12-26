@@ -471,6 +471,35 @@ export const LISTENING = [
   },
 ];
 
+/**
+ * Mẫu mindmap dựng sẵn (draft). 好 thuộc bộ 女, nên mẫu kanji gọi là "chứa chữ 子", không gọi là "bộ Tử".
+ * @type {import("../lib/mindmap").TreeNode}
+ */
+export const MINDMAP_KANJI_KO = {
+  kind: "root", label: "子", sub: "TỬ", meaning: "con, đứa trẻ",
+  children: [
+    { kind: "kanji", label: "学", sub: "HỌC", meaning: "học", children: [
+      { kind: "vocab", label: "学生", sub: "がくせい", meaning: "học sinh, sinh viên" },
+      { kind: "vocab", label: "学校", sub: "がっこう", meaning: "trường học" },
+    ] },
+    { kind: "kanji", label: "字", sub: "TỰ", meaning: "chữ", children: [
+      { kind: "vocab", label: "文字", sub: "もじ", meaning: "chữ viết" },
+      { kind: "vocab", label: "漢字", sub: "かんじ", meaning: "chữ Hán" },
+    ] },
+    { kind: "kanji", label: "好", sub: "HẢO", meaning: "thích", children: [
+      { kind: "vocab", label: "好き", sub: "すき", meaning: "thích" },
+      { kind: "vocab", label: "大好き", sub: "だいすき", meaning: "rất thích" },
+    ] },
+  ],
+};
+
+/** Cách nhóm mẫu ngữ pháp cho mindmap (id lấy từ GRAMMAR). */
+export const MINDMAP_GRAMMAR_GROUPS = [
+  { label: "Trợ từ", ids: ["g5-001", "g5-002", "g5-003", "g5-004", "g5-005", "g5-006", "g5-012"] },
+  { label: "Dạng động từ", ids: ["g5-007", "g5-008", "g5-009", "g5-010", "g5-011"] },
+  { label: "Nối câu", ids: ["g5-013"] },
+];
+
 // ===== Người dùng và phân quyền (tạm thời, thay cho bảng user_roles / role_permissions) =====
 // Email dùng miền example.com (miền dành riêng cho ví dụ), không phải người thật.
 export const ROLES = ["learner", "premium", "editor", "admin"];

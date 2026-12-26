@@ -9,6 +9,8 @@ export const KEYS = {
   kanjiKnown: "nihongo-n5-kanji-known",
   grammarKnown: "nihongo-n5-grammar-known",
   listened: "nihongo-n5-listened",
+  mindmaps: "nihongo-n5-mindmaps",
+  mindmapDraft: "nihongo-n5-mindmap-draft",
   activity: "nihongo-n5-activity",
   vocabPrefs: "nihongo-n5-vocab-prefs",
 } as const;
